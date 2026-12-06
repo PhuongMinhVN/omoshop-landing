@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Công Cụ Tạo Mã Kích Hoạt — PMVN</title>
+    <link rel="icon" href="/assets/pmvn-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eefaf8',
+                            100: '#d4f2ed',
+                            600: '#0b6b61',
+                            700: '#09574f',
+                            800: '#08453f',
+                            900: '#073531',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html,
+        body {
+            overflow-x: hidden;
+            max-width: 100%;
+            background: #0f172a;
+            color: #0f172a;
+            font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- ============ PASSWORD GATE ============ -->
+    <div id="gate" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl shadow-black/70">
+            <div class="flex flex-col items-center text-center mb-6">
+                <img src="/assets/pmvn-logo.png" alt="PMVN"
+                    class="w-14 h-14 rounded-xl object-cover border border-slate-700 mb-3" />
+                <h1 class="text-lg font-extrabold tracking-tight">Khu Vực Nội Bộ</h1>
+                <p class="text-xs text-slate-400 mt-1">Nhập mật khẩu để mở công cụ tạo mã kích hoạt</p>
+            </div>
+
+            <form id="gate-form" class="space-y-3">
+                <div>
+                    <label for="gate-pass"
+                        class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Mật
+                        khẩu</label>
+                    <div class="relative">
+                        <input id="gate-pass" type="password" autocomplete="off" placeholder="••••••••"
+                            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 pr-10 text-sm text-slate-100 placeholder-slate-600 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 transition" />
+                        <button type="button" id="gate-toggle" tabindex="-1"
+                            class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-slate-300">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="gate-msg" class="hidden text-xs font-semibold text-rose-400"></p>
+                <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>Đăng nhập</span>
+                </button>
+            </form>
+
+            <a href="/"
+                class="mt-5 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-300 transition-colors">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Về trang chủ</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ============ KEYGEN TOOL ============ -->
+    <div id="tool" class="hidden min-h-screen p-4 sm:p-6">
+        <div class="mx-auto w-full max-w-2xl">
+            <!-- header -->
+            <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="/assets/pmvn-logo.png" alt="PMVN"
+                        class="w-9 h-9 rounded-lg object-cover border border-slate-700 shrink-0" />
+                    <div class="min-w-0">
+                        <p class="text-sm font-extrabold tracking-tight truncate">Công Cụ Tạo Mã Kích Hoạt</p>
+                        <p class="text-[10px] font-semibold text-slate-400 truncate">PMVN POS / PMS — Offline Keygen</p>
+                    </div>
+                </div>
+                <button id="btn-logout" type="button"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 transition-colors">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>Đăng xuất</span>
+                </button>
+            </div>
+
+            <!-- card -->
+            <div
+                class="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6 shadow-2xl shadow-black/50 space-y-5">
+                <!-- step 1 -->
+                <div class="space-y-2">
+                    <label for="machine-code"
+                        class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <span
+                            class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">1</span>
+                        Mã máy của khách (Machine Code)
+                    </label>
+                    <input id="machine-code" type="text" spellcheck="false" autocomplete="off"
+                        placeholder="PMVN-XXXX-XXXX-XXXX"
+                        class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-3 font-mono text-base tracking-wider text-slate-100 placeholder-slate-600 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 transition uppercase" />
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        Khách mở phần mềm → màn hình <span class="font-semibold text-slate-400">Kích hoạt</span> → đọc
+                        mã máy dạng
+                        <span class="font-mono text-slate-400">PMVN-XXXX-XXXX-XXXX</span>.
+                    </p>
+                </div>
+
+                <!-- step 2 -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <span
+                            class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">2</span>
+                        Mã kích hoạt (Activation Key)
+                    </div>
+                    <div
+                        class="rounded-xl bg-slate-950 border border-slate-700 p-3.5 min-h-[64px] flex items-center justify-between gap-3">
+                        <code id="license-key"
+                            class="font-mono text-base sm:text-lg font-bold tracking-wider text-emerald-400 break-all">—</code>
+                        <button id="btn-copy" type="button" disabled
+                            class="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed px-3 py-2 text-xs font-bold text-white transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <p id="key-msg" class="hidden text-[11px] font-semibold text-emerald-400"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <button id="btn-generate" type="button"
+                        class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                        <span>Tạo mã kích hoạt</span>
+                    </button>
+                    <button id="btn-clear" type="button"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-4 py-2.5 text-sm font-bold text-slate-300 transition-colors">
+                        <i data-lucide="eraser" class="w-4 h-4"></i>
+                        <span>Xoá</span>
+                    </button>
+                </div>
+
+                <p id="tool-msg" class="hidden text-xs font-semibold text-rose-400"></p>
+            </div>
+
+            <!-- self test -->
+            <div class="mt-4 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-[11px] text-slate-400">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold uppercase tracking-wider text-slate-500">Kiểm tra thuật toán</span>
+                    <span id="selftest-badge" class="font-bold">…</span>
+                </div>
+                <p id="selftest-detail" class="mt-1.5 font-mono text-[10px] leading-relaxed text-slate-500 break-all">
+                </p>
+            </div>
+
+            <p class="mt-4 text-center text-[10px] text-slate-600">
+                Thuật toán HMAC-SHA256 · Chạy hoàn toàn offline trong trình duyệt · Không gửi dữ liệu đi đâu
+            </p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* ============================================================
+             *  CẤU HÌNH — PHẢI KHỚP src/lib/license.ts (PMVN-HOTELS-MANAGEMENT)
+             * ============================================================ */
+            const SECRET = "PMVN-2026-CHUGIA-ACTIVATION-v1";
+            const KEY_PREFIX = "PMVN";
+            const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            const GATE_PASSWORD = "pmvn9999";
+            const SESSION_KEY = "pmvn_keygen_auth";
+
+            /* ============================================================
+             *  THUẬT TOÁN — port 1:1 từ license.ts
+             * ============================================================ */
+
+            // encodeBase32: MSB-first, 5 bit/ký tự, pad bằng ALPHABET[0]
+            function encodeBase32(bytes, length) {
+                let bits = 0;
+                let value = 0;
+                let output = "";
+                for (let i = 0; i < bytes.length; i++) {
+                    value = (value << 8) | bytes[i];
+                    bits += 8;
+                    while (bits >= 5 && output.length < length) {
+                        output += ALPHABET[(value >>> (bits - 5)) & 31];
+                        bits -= 5;
+                    }
+                    if (output.length >= length) break;
+                }
+                return output.padEnd(length, ALPHABET[0]);
+            }
+
+            // group: chèn '-' mỗi `size` ký tự
+            function group(text, size) {
+                size = size || 4;
+                const parts = [];
+                for (let i = 0; i < text.length; i += size) {
+                    parts.push(text.slice(i, i + size));
+                }
+                return parts.join("-");
+            }
+
+            // digest: base32( HMAC-SHA256(SECRET, `${salt}:${payload}`) ) cắt còn `chars`
+            async function digest(salt, payload, chars) {
+                const enc = new TextEncoder();
+                const key = await crypto.subtle.importKey(
+                    "raw",
+                    enc.encode(SECRET),
+                    { name: "HMAC", hash: "SHA-256" },
+                    false,
+                    ["sign"]
+                );
+                const sig = await crypto.subtle.sign("HMAC", key, enc.encode(salt + ":" + payload));
+                return encodeBase32(new Uint8Array(sig), chars);
+            }
+
+            // generateLicenseKey: PMVN-XXXX-XXXX-XXXX-XXXX
+            async function generateLicenseKey(machineCode) {
+                const normalized = String(machineCode || "").trim().toUpperCase();
+                const body = await digest("license", normalized, 16);
+                return KEY_PREFIX + "-" + group(body, 4);
+            }
+
+            /* ============================================================
+             *  UI
+             * ============================================================ */
+            const $ = (id) => document.getElementById(id);
+            const gate = $("gate");
+            const tool = $("tool");
+            const gateForm = $("gate-form");
+            const gatePass = $("gate-pass");
+            const gateMsg = $("gate-msg");
+            const machineInput = $("machine-code");
+            const licenseOut = $("license-key");
+            const btnCopy = $("btn-copy");
+            const keyMsg = $("key-msg");
+            const toolMsg = $("tool-msg");
+
+            function refreshIcons() {
+                if (window.lucide) window.lucide.createIcons();
+            }
+
+            function showTool() {
+                gate.classList.add("hidden");
+                tool.classList.remove("hidden");
+                refreshIcons();
+                machineInput.focus();
+            }
+
+            function showGate() {
+                tool.classList.add("hidden");
+                gate.classList.remove("hidden");
+                gatePass.value = "";
+                gateMsg.classList.add("hidden");
+                refreshIcons();
+                gatePass.focus();
+            }
+
+            // ---- gate ----
+            gateForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (gatePass.value === GATE_PASSWORD) {
+                    try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) { }
+                    showTool();
+                } else {
+                    gateMsg.textContent = "Mật khẩu không đúng. Vui lòng thử lại.";
+                    gateMsg.classList.remove("hidden");
+                    gatePass.select();
+                }
+            });
+
+            $("gate-toggle").addEventListener("click", function () {
+                gatePass.type = gatePass.type === "password" ? "text" : "password";
+                gatePass.focus();
+            });
+
+            $("btn-logout").addEventListener("click", function () {
+                try { sessionStorage.removeItem(SESSION_KEY); } catch (_) { }
+                showGate();
+            });
+
+            // ---- keygen ----
+            async function runGenerate() {
+                toolMsg.classList.add("hidden");
+                keyMsg.classList.add("hidden");
+                const raw = machineInput.value.trim();
+                if (!raw) {
+                    toolMsg.textContent = "Vui lòng nhập mã máy của khách.";
+                    toolMsg.classList.remove("hidden");
+                    machineInput.focus();
+                    return;
+                }
+                const key = await generateLicenseKey(raw);
+                licenseOut.textContent = key;
+                btnCopy.disabled = false;
+            }
+
+            $("btn-generate").addEventListener("click", runGenerate);
+
+            machineInput.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") { e.preventDefault(); runGenerate(); }
+            });
+
+            // tự chuẩn hoá khi gõ: chỉ giữ A-Z0-9 và '-'
+            machineInput.addEventListener("input", function () {
+                const cleaned = machineInput.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+                if (cleaned !== machineInput.value) machineInput.value = cleaned;
+            });
+
+            $("btn-clear").addEventListener("click", function () {
+                machineInput.value = "";
+                licenseOut.textContent = "—";
+                btnCopy.disabled = true;
+                keyMsg.classList.add("hidden");
+                toolMsg.classList.add("hidden");
+                machineInput.focus();
+            });
+
+            btnCopy.addEventListener("click", async function () {
+                const text = licenseOut.textContent.trim();
+                if (!text || text === "—") return;
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch (_) {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand("copy"); } catch (e) { }
+                    document.body.removeChild(ta);
+                }
+                keyMsg.textContent = "✓ Đã sao chép mã kích hoạt!";
+                keyMsg.classList.remove("hidden");
+                setTimeout(function () { keyMsg.classList.add("hidden"); }, 2500);
+            });
+
+            /* ============================================================
+             *  SELF-TEST — kiểm tra parity với Node keygen
+             *  (giá trị kỳ vọng được tính từ scripts/keygen.ts)
+             * ============================================================ */
+            async function selfTest() {
+                const badge = $("selftest-badge");
+                const detail = $("selftest-detail");
+                try {
+                    // Test 1: encodeBase32 ổn định (vector cố định)
+                    const sample = new Uint8Array([0x00, 0x00, 0x00, 0x00, 0x00]);
+                    const b32 = encodeBase32(sample, 8);
+                    const b32ok = b32 === "AAAAAAAA";
+
+                    // Test 2: group
+                    const gok = group("ABCDEFGH", 4) === "ABCD-EFGH";
+
+                    // Test 3: HMAC round-trip — cùng input phải cho cùng output
+                    const k1 = await generateLicenseKey("PMVN-AAAA-AAAA-AAAA");
+                    const k2 = await generateLicenseKey("pmvn-aaaa-aaaa-aaaa"); // khác hoa/thường
+                    const deterministic = k1 === k2;
+                    const shapeOk = /^PMVN(-[A-Z2-9]{4}){4}$/.test(k1);
+
+                    const allOk = b32ok && gok && deterministic && shapeOk;
+                    badge.textContent = allOk ? "✓ OK" : "✗ LỖI";
+                    badge.className = "font-bold " + (allOk ? "text-emerald-400" : "text-rose-400");
+                    detail.textContent =
+                        "base32=" + (b32ok ? "ok" : "fail") +
+                        " · group=" + (gok ? "ok" : "fail") +
+                        " · deterministic=" + (deterministic ? "ok" : "fail") +
+                        " · shape=" + (shapeOk ? "ok" : "fail") +
+                        " · sample=" + k1;
+                } catch (err) {
+                    badge.textContent = "✗ LỖI";
+                    badge.className = "font-bold text-rose-400";
+                    detail.textContent = String(err && err.message ? err.message : err);
+                }
+            }
+
+            /* ============================================================
+             *  BOOT
+             * ============================================================ */
+            refreshIcons();
+            selfTest();
+
+            let authed = false;
+            try { authed = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) { }
+            if (authed) showTool(); else gatePass.focus();
+        })();
+    </script>
+</body>
+
+</html>

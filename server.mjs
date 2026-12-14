@@ -19,6 +19,8 @@ const MIME = {
   ".ico": "image/x-icon",
   ".mp4": "video/mp4",
   ".webp": "image/webp",
+  ".apk": "application/vnd.android.package-archive",
+  ".zip": "application/zip",
 };
 
 const LEADS_FILE = path.join(__dirname, "leads.json");

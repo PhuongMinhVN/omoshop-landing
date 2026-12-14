@@ -1,2 +1,4 @@
 leads.json
 *.log
+assets/*.apk
+assets/*.zip

@@ -120,6 +120,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Hỗ trợ clean URL như Cloudflare Pages (/restaurant-pos -> restaurant-pos.html, /keygen -> keygen.html)
+  const htmlCandidate = safePath + ".html";
+  if (htmlCandidate.startsWith(__dirname) && fs.existsSync(htmlCandidate) && fs.statSync(htmlCandidate).isFile()) {
+    serveFileWithRange(req, res, htmlCandidate);
+    return;
+  }
+
   // Fallback về index.html
   const indexFile = path.join(__dirname, "index.html");
   if (fs.existsSync(indexFile)) {

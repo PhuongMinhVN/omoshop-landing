@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PMVN Restaurant POS — Phần Mềm Quản Lý Nhà Hàng, Kiosk POS &amp; Bếp KDS Nội Bộ LAN</title>
+  <meta name="description"
+    content="Phần mềm POS nhà hàng chạy Offline-First nội bộ LAN 0đ phí Cloud: Lên đơn trên Kiosk POS, bắn đơn tức thì vào Tablet Bếp &amp; Máy in K80, bếp báo 5 phút xong món, thu ngân nhận chuông Ding-Dong, thanh toán VietQR &amp; in hóa đơn 1 giây." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://omoshop.live/restaurant-pos" />
+  <meta property="og:title"
+    content="PMVN Restaurant POS — Kiosk POS • Tablet Bếp KDS • Máy In LAN K80 • 0đ Cloud" />
+  <meta property="og:description"
+    content="Quy trình nhà hàng thông minh 5 bước khép kín chạy 100% nội bộ LAN: Lên đơn Kiosk -> Bắn Bếp &amp; Máy in -> Bếp báo 5 phút -> Chuông Ding-Dong Thu ngân -> Thanh toán VietQR &amp; In bill K80." />
+  <meta property="og:image" content="https://omoshop.live/assets/restaurant-pos/poster.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/pmvn-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eefaf8',
+              100: '#d4f2ed',
+              600: '#0b6b61',
+              700: '#09574f',
+              800: '#08453f',
+              900: '#073531',
+            },
+            spruce: {
+              950: '#081410',
+              900: '#0b1a15',
+              800: '#132420',
+              700: '#1b352f',
+            },
+            gold: {
+              300: '#f5d388',
+              400: '#e2b454',
+              500: '#d4a037',
+              600: '#b88424',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero-spruce {
+      background:
+        radial-gradient(circle at 14% 18%, rgba(212, 160, 55, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.15), transparent 42%),
+        linear-gradient(155deg, #07120e 0%, #0b1a15 48%, #132420 100%);
+    }
+    .gold-ring {
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 160, 55, 0.35), 0 0 42px rgba(212, 160, 55, 0.16);
+    }
+    .step-btn-active {
+      background: linear-gradient(135deg, #0b1a15, #132420);
+      border-color: #d4a037;
+      color: #ffffff;
+      box-shadow: 0 12px 30px rgba(11, 26, 21, 0.18);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-900 selection:bg-amber-100 selection:text-spruce-900">
+
+  <!-- 1. HEADER -->
+  <header class="sticky top-0 z-50 bg-spruce-900/95 backdrop-blur border-b border-gold-500/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/" class="flex items-center gap-2.5 min-w-0 group">
+          <img src="/assets/pmvn-logo.png" alt="PMVN Restaurant POS"
+            class="w-9 h-9 rounded-lg object-cover border border-gold-500/60 shrink-0" />
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate leading-tight">
+              PMVN <span class="text-gold-400">Restaurant POS</span>
+            </p>
+            <p class="text-[10px] font-semibold text-emerald-200/75 truncate leading-tight">
+              Kiosk • Bếp KDS • Máy in LAN K80
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-[13px] font-semibold text-slate-200">
+        <a href="/" class="inline-flex items-center gap-1 text-emerald-200/80 hover:text-gold-300 transition-colors">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Trang chủ PMS</span>
+        </a>
+        <a href="#video-3d" class="hover:text-gold-300 transition-colors">Video 3D</a>
+        <a href="#workflow" class="hover:text-gold-300 transition-colors">Quy trình 5 bước</a>
+        <a href="#gallery" class="hover:text-gold-300 transition-colors">Ảnh thực tế</a>
+        <a href="#android-apk" class="hover:text-gold-300 transition-colors">App Kiosk</a>
+        <a href="#pricing" class="hover:text-gold-300 transition-colors">Bảng giá</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk"
+          download="PMVN_Kiosk_v1.1.4.apk"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gold-500/40 bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 text-xs font-bold transition-colors whitespace-nowrap">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>Tải APK</span>
+        </a>
+        <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
+          download="PMVN-POS-Handover-v1.0.zip"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-spruce-950 text-xs font-extrabold shadow-sm transition-all whitespace-nowrap">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Tải Miễn Phí</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO + VIDEO 3D SHOWCASE -->
+  <section id="video-3d" class="hero-spruce text-white pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-gold-500/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>OFFLINE-FIRST LAN • KHÔNG PHÍ CLOUD HÀNG THÁNG</span>
+          </div>
+
+          <h1 class="text-[28px] sm:text-4xl lg:text-[40px] font-black tracking-tight leading-[1.18]">
+            POS Nhà Hàng Thông Minh: <span class="text-gold-400">Bắn Đơn LAN</span>, Bếp Báo 5 Phút, In Bill 1 Giây
+          </h1>
+
+          <p class="text-sm sm:text-[15px] text-emerald-100/80 leading-relaxed">
+            Hệ sinh thái phần mềm nhà hàng khép kín gồm <strong class="text-white">Kiosk POS cảm ứng</strong>,
+            <strong class="text-white">Tablet Bếp KDS</strong>, <strong class="text-white">Sơ đồ bàn Thu ngân</strong>
+            và <strong class="text-white">Máy in nhiệt K80 qua LAN</strong>. Mất mạng Internet vẫn gọi món, báo bếp và
+            xuất hóa đơn bình thường.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
+              download="PMVN-POS-Handover-v1.0.zip"
+              class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 hover:brightness-110 text-spruce-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+              <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+              <span>Tải Bản Windows (.ZIP)</span>
+            </a>
+            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk"
+              download="PMVN_Kiosk_v1.1.4.apk"
+              class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl border border-gold-500/45 bg-spruce-800/90 hover:bg-spruce-700 text-gold-300 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
+              <span>Tải App Kiosk (.APK)</span>
+            </a>
+            <a href="#contact"
+              class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+              <span>Tư Vấn Lắp Đặt</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-5 border-t border-white/10">
+            <div>
+              <p class="text-xl sm:text-2xl font-black text-gold-400">0 đ</p>
+              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5">Phí Cloud hàng tháng</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-black text-white">&lt; 1 giây</p>
+              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5">Bắn đơn LAN &amp; in K80</p>
+            </div>
+            <div>
+              <p class="text-xl sm:text-2xl font-black text-emerald-400">TT133</p>
+              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5">Tự động hạch toán sổ</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Video Showcase -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden bg-spruce-950 gold-ring">
+            <div class="px-4 py-2.5 bg-spruce-800/95 border-b border-gold-500/20 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-1.5 text-xs font-bold text-gold-300 truncate">
+                  Video 3D Cận Cảnh Phần Mềm Thực Tế (30s • Có âm thanh)
+                </span>
+              </div>
+              <button type="button" onclick="openLightbox('/assets/restaurant-pos/poster.png', 'Poster Tổng Quan 5 Bước PMVN Restaurant POS')"
+                class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0">
+                Xem Poster HD
+              </button>
+            </div>
+            <div class="relative bg-black aspect-video">
+              <video id="promo-video" class="w-full h-full object-cover" controls playsinline preload="metadata"
+                poster="/assets/restaurant-pos/poster.png">
+                <source src="/assets/restaurant-pos/promo-3d.mp4" type="video/mp4" />
+                Trình duyệt của bạn chưa hỗ trợ phát video MP4.
+              </video>
+            </div>
+            <div class="px-4 py-2.5 bg-spruce-900/90 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-100/75">
+              <span>⚡ Giao diện thật 100% ghi hình từ máy chủ LAN <code class="text-gold-300">192.168.1.189:3002</code></span>
+              <a href="/assets/restaurant-pos/promo-3d.mp4" download="PMVN-Restaurant-POS-3D-Promo.mp4"
+                class="text-gold-300 hover:text-gold-200 font-bold underline">
+                Tải Video Full HD
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE 5-STEP WORKFLOW -->
+  <section id="workflow" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-bold">
+          <i data-lucide="workflow" class="w-3.5 h-3.5"></i>
+          <span>QUY TRÌNH VẬN HÀNH 5 BƯỚC KHÉP KÍN</span>
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          Từ lúc khách chạm gọi món đến lúc cầm hóa đơn ra về — Mượt mà từng giây
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-slate-600">
+          Bấm vào từng bước bên dưới để xem cận cảnh giao diện thực tế đang vận hành trong nhà hàng.
+        </p>
+      </div>
+
+      <!-- 5 Step Selector Pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-8">
+        <button type="button" onclick="selectStep(1)" id="step-btn-1"
+          class="step-btn step-btn-active p-3.5 rounded-xl border text-left transition-all">
+          <div class="text-[11px] font-extrabold text-gold-400 tracking-wider">BƯỚC 1</div>
+          <div class="text-sm font-extrabold mt-0.5">Đơn trên Kiosk POS</div>
+        </button>
+        <button type="button" onclick="selectStep(2)" id="step-btn-2"
+          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 2</div>
+          <div class="text-sm font-extrabold mt-0.5">Bắn LAN → Bếp &amp; In</div>
+        </button>
+        <button type="button" onclick="selectStep(3)" id="step-btn-3"
+          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 3</div>
+          <div class="text-sm font-extrabold mt-0.5">Bếp báo 5p xong món</div>
+        </button>
+        <button type="button" onclick="selectStep(4)" id="step-btn-4"
+          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 4</div>
+          <div class="text-sm font-extrabold mt-0.5">Ding-Dong &amp; Thưởng thức</div>
+        </button>
+        <button type="button" onclick="selectStep(5)" id="step-btn-5"
+          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 5</div>
+          <div class="text-sm font-extrabold mt-0.5">Thanh toán &amp; In K80</div>
+        </button>
+      </div>
+
+      <!-- Active Step Showcase Card -->
+      <div class="rounded-3xl bg-white border border-slate-200 shadow-lg overflow-hidden">
+        <div class="grid lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 bg-spruce-900 p-4 sm:p-6">
+            <div class="relative rounded-2xl overflow-hidden border border-gold-500/40 shadow-2xl cursor-zoom-in group"
+              onclick="openCurrentStepLightbox()">
+              <img id="step-img" src="/assets/restaurant-pos/screen_kiosk_order.png" alt="Minh họa bước vận hành"
+                class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+              <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-spruce-950/85 border border-gold-500/40 text-gold-300 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                <span>Phóng to ảnh thật</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-6 sm:p-8 space-y-4">
+            <div id="step-badge"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
+              BƯỚC 1 / 5 • KIOSK POS CẢM ỨNG
+            </div>
+            <h3 id="step-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+              Khách hoặc Thu ngân lên đơn nhanh chỉ với 1 chạm
+            </h3>
+            <p id="step-desc" class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              Menu hiển thị trực quan với hình ảnh món ăn sắc nét, tự động phân nhóm (Khai vị, Món chính, Lẩu, Đồ uống),
+              cộng dồn giỏ hàng và tính thuế VAT 8% tự động. Chạm nút Gửi Bếp / Bar là đơn được truyền đi ngay lập tức.
+            </p>
+            <ul id="step-bullets" class="space-y-2.5 pt-2 text-sm text-slate-700 font-medium">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Hỗ trợ song ngữ Việt / Anh, chạy mượt trên máy Kiosk Android &amp; iPad</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Ghi chú món ăn nhanh (Ít cay, không hành, mang về...)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Chế độ Offline LAN không lo rớt đơn giờ cao điểm</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. REAL SOFTWARE GALLERY + POSTER -->
+  <section id="gallery" class="py-14 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider text-brand-600 uppercase">HÌNH ẢNH THỰC TẾ 100%</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-black text-slate-900">
+            Cận cảnh giao diện phần mềm &amp; Poster giới thiệu
+          </h2>
+        </div>
+        <a href="/assets/restaurant-pos/poster.png" download="PMVN-Restaurant-POS-Promo-Poster.png"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 hover:border-brand-600 bg-slate-50 hover:bg-brand-50 text-slate-800 text-xs font-bold transition-colors self-start sm:self-auto">
+          <i data-lucide="image-down" class="w-4 h-4 text-brand-600"></i>
+          <span>Tải Poster Full HD (1920×1080)</span>
+        </a>
+      </div>
+
+      <!-- Featured Poster -->
+      <div class="mb-6 rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-spruce-950 cursor-zoom-in group"
+        onclick="openLightbox('/assets/restaurant-pos/poster.png', 'Poster Tổng Quan Hệ Sinh Thái PMVN Restaurant POS')">
+        <img src="/assets/restaurant-pos/poster.png" alt="Poster quảng cáo PMVN Restaurant POS"
+          class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.01]" />
+      </div>
+
+      <!-- 6-card Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition-all cursor-zoom-in group"
+          onclick="openLightbox('/assets/restaurant-pos/screen_kiosk_order.png', 'Kiosk POS Tự Gọi Món &amp; Giỏ Hàng Thực Tế')">
+          <div class="aspect-video bg-slate-100 overflow-hidden">
+            <img src="/assets/restaurant-pos/screen_kiosk_order.png" alt="Kiosk POS"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-extrabold text-brand-600">KIOSK POS</p>
+            <h3 class="font-bold text-slate-900 mt-0.5">Màn hình lên đơn cảm ứng 1 chạm</h3>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition-all cursor-zoom-in group"
+          onclick="openLightbox('/assets/restaurant-pos/screen_kitchen_note.png', 'Tablet Bếp KDS — Bấm 1 Nút Báo 5 Phút Xong Món')">
+          <div class="aspect-video bg-slate-100 overflow-hidden">
+            <img src="/assets/restaurant-pos/screen_kitchen_note.png" alt="Bếp báo 5 phút"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-extrabold text-amber-600">TABLET BẾP KDS</p>
+            <h3 class="font-bold text-slate-900 mt-0.5">Bếp gửi ghi chú "5 phút xong món"</h3>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition-all cursor-zoom-in group"
+          onclick="openLightbox('/assets/restaurant-pos/screen_tables.png', 'Sơ Đồ Bàn Thu Ngân &amp; Cảnh Báo Chuông Ding-Dong')">
+          <div class="aspect-video bg-slate-100 overflow-hidden">
+            <img src="/assets/restaurant-pos/screen_tables.png" alt="Sơ đồ bàn"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-extrabold text-emerald-600">THU NGÂN / SƠ ĐỒ BÀN</p>
+            <h3 class="font-bold text-slate-900 mt-0.5">Nhận thông báo LAN &amp; chuông BẬT</h3>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition-all cursor-zoom-in group"
+          onclick="openLightbox('/assets/restaurant-pos/screen_checkout.png', 'Quyết Toán Hóa Đơn — VietQR, Tiền Mặt &amp; Định Khoản TT133')">
+          <div class="aspect-video bg-slate-100 overflow-hidden">
+            <img src="/assets/restaurant-pos/screen_checkout.png" alt="Thanh toán VietQR"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-extrabold text-brand-600">THANH TOÁN &amp; KẾ TOÁN</p>
+            <h3 class="font-bold text-slate-900 mt-0.5">VietQR động &amp; Tự động định khoản TT133</h3>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition-all cursor-zoom-in group"
+          onclick="openLightbox('/assets/restaurant-pos/printer_3d.jpg', 'Máy In Nhiệt LAN K80 In Phiếu Bếp &amp; Hóa Đơn Trong 1 Giây')">
+          <div class="aspect-video bg-slate-100 overflow-hidden">
+            <img src="/assets/restaurant-pos/printer_3d.jpg" alt="Máy in K80"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-extrabold text-slate-600">MÁY IN NHIỆT K80</p>
+            <h3 class="font-bold text-slate-900 mt-0.5">Tự động in phiếu bếp &amp; hóa đơn LAN</h3>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition-all cursor-zoom-in group"
+          onclick="openLightbox('/assets/restaurant-pos/dining_happy.jpg', 'Trải Nghiệm Thực Khách Chuyên Nghiệp — Không Sót Món, Không Chờ Lâu')">
+          <div class="aspect-video bg-slate-100 overflow-hidden">
+            <img src="/assets/restaurant-pos/dining_happy.jpg" alt="Khách hàng hài lòng"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-extrabold text-amber-600">TRẢI NGHIỆM KHÁCH HÀNG</p>
+            <h3 class="font-bold text-slate-900 mt-0.5">Món ra nóng hổi đúng hẹn, khách hài lòng</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ANDROID KIOSK APK DOWNLOAD -->
+  <section id="android-apk" class="py-14 sm:py-20 bg-spruce-900 text-white border-b border-gold-500/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl bg-spruce-800/90 border border-gold-500/35 p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span>APP ANDROID CHÍNH THỨC • PMVN KIOSK v1.1.4</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black leading-tight">
+            Biến mọi Tablet / Điện thoại Android thành <span class="text-gold-400">Kiosk POS hoặc Màn Hình Bếp KDS</span>
+          </h2>
+          <p class="text-sm sm:text-[15px] text-emerald-100/80 leading-relaxed">
+            Cài đặt file APK trực tiếp không cần CH Play. Mở app, quét mã QR LAN từ máy chủ Thu ngân là tự động kết nối
+            full-screen toàn màn hình, hỗ trợ nút quay lại linh hoạt và tự động khôi phục kết nối khi đổi IP mạng.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk"
+              download="PMVN_Kiosk_v1.1.4.apk"
+              class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:brightness-110 text-spruce-950 font-extrabold text-sm inline-flex items-center gap-2 shadow-lg transition-all">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Tải PMVN_Kiosk.apk (v1.1.4)</span>
+            </a>
+            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
+              download="PMVN-POS-Handover-v1.0.zip"
+              class="px-5 py-3.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-bold text-sm inline-flex items-center gap-2 transition-colors">
+              <i data-lucide="monitor" class="w-4 h-4"></i>
+              <span>Tải Máy Chủ POS Windows</span>
+            </a>
+          </div>
+        </div>
+        <div class="md:col-span-4 flex flex-col items-center justify-center">
+          <div class="p-4 rounded-2xl bg-white shadow-xl border-2 border-gold-400">
+            <img src="/assets/qr-download-apk.svg" alt="QR Tải App PMVN Kiosk APK" class="w-40 h-40 sm:w-44 sm:h-44" />
+          </div>
+          <p class="mt-3 text-xs font-bold text-gold-300 text-center">
+            Quét bằng camera điện thoại / Tablet để tải APK ngay
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING & PACKAGES -->
+  <section id="pricing" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold tracking-wider text-brand-600 uppercase">CHI PHÍ MINH BẠCH</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-black text-slate-900">
+          Dùng thử miễn phí 0đ — Đầu tư 1 lần dùng trọn đời
+        </h2>
+        <p class="mt-2 text-sm text-slate-600">
+          Không thu phí duy trì hàng tháng, dữ liệu lưu ngay tại máy tính của nhà hàng 100% bảo mật.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Free Core -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 flex flex-col justify-between shadow-xs">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">
+              BẢN TIÊU CHUẨN • TẢI VỀ DÙNG NGAY
+            </span>
+            <h3 class="mt-3 text-2xl font-black text-slate-900">PMVN POS Free Core</h3>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span class="text-4xl font-black text-brand-700">0 đ</span>
+              <span class="text-sm text-slate-500 font-semibold">/ vĩnh viễn</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Đầy đủ Kiosk POS, Sơ đồ bàn, Màn hình Bếp KDS &amp; Ghi chú 5 phút</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Kết nối không giới hạn Tablet/Điện thoại qua mạng Wi-Fi LAN</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Hỗ trợ in nhiệt K80/K58 &amp; thanh toán VietQR động</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+                <span>Tặng kèm App Android PMVN_Kiosk.apk chính hãng</span>
+              </li>
+            </ul>
+          </div>
+          <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
+            download="PMVN-POS-Handover-v1.0.zip"
+            class="mt-8 w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm text-center transition-colors">
+            Tải Miễn Phí Ngay
+          </a>
+        </div>
+
+        <!-- Pro Turnkey -->
+        <div class="rounded-3xl bg-spruce-900 text-white border-2 border-gold-500 p-7 flex flex-col justify-between shadow-xl">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-extrabold">
+              TRIỂN KHAI TRỌN GÓI CHO NHÀ HÀNG
+            </span>
+            <h3 class="mt-3 text-2xl font-black text-white">PMVN Restaurant Pro &amp; Phần Cứng</h3>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span class="text-3xl font-black text-gold-400">Liên hệ báo giá</span>
+              <span class="text-xs text-emerald-100/70 font-semibold">(Theo số lượng máy in &amp; Kiosk)</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-emerald-100/90">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                <span>Cài đặt trọn gói máy chủ POS, nhập sẵn toàn bộ thực đơn &amp; hình ảnh</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                <span>Cấu hình tách máy in LAN: Máy in Bếp, Máy in Bar, Máy in Thu ngân K80</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                <span>Tích hợp sổ kế toán Thông tư 133 &amp; xuất hóa đơn điện tử</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                <span>Kỹ sư Phương Minh hỗ trợ kỹ thuật trực tiếp qua Zalo / UltraView</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#contact"
+            class="mt-8 w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:brightness-110 text-spruce-950 font-extrabold text-sm text-center transition-all">
+            Nhận Tư Vấn &amp; Demo Trực Tiếp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT / LEAD FORM -->
+  <section id="contact" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-10 shadow-sm">
+        <div class="text-center mb-7">
+          <span class="text-xs font-extrabold tracking-wider text-brand-600 uppercase">HỖ TRỢ TRIỂN KHAI 1-1</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-black text-slate-900">
+            Đăng ký tư vấn &amp; cài đặt PMVN Restaurant POS
+          </h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Để lại thông tin quán/nhà hàng, kỹ sư Phương Minh sẽ gọi hoặc nhắn Zalo hỗ trợ cài đặt miễn phí trong 5 phút.
+          </p>
+        </div>
+
+        <form id="lead-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Tên nhà hàng / Quán ăn *</label>
+              <input id="f-hotel" type="text" required placeholder="VD: Nhà hàng Hải Sản Biển Xanh"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Số điện thoại / Zalo *</label>
+              <input id="f-phone" type="tel" required placeholder="VD: 0941 204 125"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Quy mô số bàn</label>
+              <select id="f-rooms"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="Dưới 15 bàn">Dưới 15 bàn</option>
+                <option value="15 - 30 bàn" selected>15 - 30 bàn</option>
+                <option value="30 - 60 bàn">30 - 60 bàn</option>
+                <option value="Trên 60 bàn / Chuỗi">Trên 60 bàn / Chuỗi nhà hàng</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Nhu cầu quan tâm</label>
+              <select id="f-plan"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="PMVN Restaurant POS - Cài Free Core 0đ">Cài bản PMVN POS Free Core (0đ)</option>
+                <option value="PMVN Restaurant POS - Trọn gói Kiosk + Bếp KDS + Máy in K80">Trọn gói Kiosk + Tablet Bếp + Máy in LAN</option>
+                <option value="PMVN Restaurant POS - Tích hợp hóa đơn điện tử &amp; TT133">Tích hợp Kế toán TT133 &amp; HĐĐT</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="f-btn" type="submit"
+            class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-sm transition-colors">
+            Gửi Yêu Cầu Tư Vấn Qua Zalo
+          </button>
+          <p id="f-msg" class="hidden text-center text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-spruce-950 text-emerald-100/75 py-10 border-t border-gold-500/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="/assets/pmvn-logo.png" alt="PMVN" class="w-9 h-9 rounded-lg border border-gold-500/50" />
+        <div>
+          <p class="text-sm font-extrabold text-white">Phương Minh Software (PMVN)</p>
+          <p class="text-xs text-emerald-200/70">Hệ sinh thái SmartHotel PMS &amp; Restaurant POS Offline-First</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+        <a href="/" class="hover:text-gold-300 transition-colors">SmartHotel PMS</a>
+        <a href="/restaurant-pos" class="text-gold-300">Restaurant POS</a>
+        <a href="tel:0941204125" class="hover:text-gold-300 transition-colors">Hotline: 0941 204 125</a>
+        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">Zalo Hỗ Trợ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4"
+    onclick="closeLightbox()">
+    <div class="max-w-5xl w-full relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()"
+        class="absolute -top-11 right-0 px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>Đóng</span>
+      </button>
+      <img id="lb-img" src="" alt="" class="w-full h-auto max-h-[82vh] object-contain rounded-2xl border border-gold-500/40 shadow-2xl bg-spruce-950" />
+      <p id="lb-cap" class="mt-3 text-center text-sm font-bold text-gold-300"></p>
+    </div>
+  </div>
+
+  <!-- FLOATING ZALO + HOTLINE -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+    <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer"
+      class="px-3.5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>Chat Zalo Tư Vấn</span>
+    </a>
+    <a href="tel:0941204125"
+      class="px-3.5 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
+      <i data-lucide="phone" class="w-4 h-4"></i>
+      <span>0941 204 125</span>
+    </a>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+
+    const STEPS = {
+      1: {
+        img: "/assets/restaurant-pos/screen_kiosk_order.png",
+        badge: "BƯỚC 1 / 5 • KIOSK POS CẢM ỨNG",
+        title: "Khách hoặc Thu ngân lên đơn nhanh chỉ với 1 chạm",
+        desc: "Menu hiển thị trực quan với hình ảnh món ăn sắc nét, tự động phân nhóm (Khai vị, Món chính, Lẩu, Đồ uống), cộng dồn giỏ hàng và tính thuế VAT 8% tự động. Chạm nút Gửi Bếp / Bar là đơn được truyền đi ngay lập tức.",
+        bullets: [
+          "Hỗ trợ song ngữ Việt / Anh, chạy mượt trên máy Kiosk Android & iPad",
+          "Ghi chú món ăn nhanh (Ít cay, không hành, mang về...)",
+          "Chế độ Offline LAN không lo rớt đơn giờ cao điểm"
+        ]
+      },
+      2: {
+        img: "/assets/restaurant-pos/screen_kitchen.png",
+        badge: "BƯỚC 2 / 5 • ĐỒNG BỘ MẠNG NỘI BỘ LAN",
+        title: "Bắn đơn tức thì sang Tablet Bếp (KDS) & Máy in bếp K80",
+        desc: "Ngay khi bấm gửi đơn, hệ thống tự động truyền dữ liệu qua mạng LAN nội bộ (192.168.1.189:3002) đến màn hình Tablet đặt trong bếp và tự động in phiếu chế biến ra máy in nhiệt K80 mà không cần Internet.",
+        bullets: [
+          "Độ trễ dưới 1 giây — không bao giờ thất lạc giấy order viết tay",
+          "Tự động tách phiếu món ăn sang Bếp, đồ uống sang quầy Bar",
+          "Hiển thị đồng hồ đếm thời gian chờ của từng bàn ngay trên KDS"
+        ]
+      },
+      3: {
+        img: "/assets/restaurant-pos/screen_kitchen_note.png",
+        badge: "BƯỚC 3 / 5 • PHẢN HỒI 2 CHIỀU TỪ BẾP",
+        title: "Đầu bếp nhận đơn & chạm 1 nút báo lại: \"5 phút xong món\"",
+        desc: "Không cần gọi bộ đàm hay chạy ra quầy hỏi món. Đầu bếp chỉ cần chạm chọn mốc thời gian có sẵn (5 phút, 10 phút, Hết món) hoặc nhập ghi chú nhanh rồi bấm Gửi cho Phục vụ & Thu ngân.",
+        bullets: [
+          "Mốc chọn nhanh 5 phút / 10 phút / 15 phút / Hết nguyên liệu",
+          "Đồng bộ tức thì qua LAN tới toàn bộ máy Thu ngân & Phục vụ",
+          "Giảm tối đa ồn ào khu vực bếp và tránh sai sót thông tin"
+        ]
+      },
+      4: {
+        img: "/assets/restaurant-pos/screen_tables.png",
+        badge: "BƯỚC 4 / 5 • CHUÔNG DING-DONG & TRẢI NGHIỆM KHÁCH",
+        title: "Thu ngân nghe chuông Ding-Dong → Báo khách thưởng thức món ngon",
+        desc: "Màn hình Sơ đồ bàn Thu ngân lập tức vang tiếng chuông Ding-Dong và hiện thông báo từ bếp. Nhân viên phục vụ chủ động báo thời gian chính xác cho khách, mang món nóng hổi ra bàn đúng hẹn.",
+        bullets: [
+          "Cảnh báo âm thanh Ding-Dong rõ ràng, không bỏ sót phản hồi từ bếp",
+          "Theo dõi trực quan trạng thái từng bàn: Đang phục vụ, Chờ món, Trống",
+          "Nâng tầm trải nghiệm phục vụ chuyên nghiệp cho nhà hàng"
+        ]
+      },
+      5: {
+        img: "/assets/restaurant-pos/screen_checkout.png",
+        badge: "BƯỚC 5 / 5 • QUYẾT TOÁN VIETQR & IN HÓA ĐƠN K80",
+        title: "Khách thanh toán VietQR / Tiền mặt — In hóa đơn K80 trong 1 giây",
+        desc: "Hỗ trợ đầy đủ Tiền mặt, VietQR động chính xác số tiền, Thẻ POS và Ghi nợ VIP. Ngay khi bấm xác nhận, máy in nhiệt K80 tự động in hóa đơn sắc nét và hệ thống tự hạch toán sổ kế toán Thông tư 133.",
+        bullets: [
+          "Tự động tính tiền thừa trả khách & sinh mã VietQR động chống chuyển nhầm",
+          "Tự động định khoản Sổ Nhật Ký Chung (TK 1111 / 1121 / 5111 / 3331)",
+          "Chống thất thoát doanh thu 100%, đối soát ca làm việc tức thì"
+        ]
+      }
+    };
+
+    let currentStep = 1;
+
+    function selectStep(n) {
+      currentStep = n;
+      const d = STEPS[n];
+      if (!d) return;
+      document.getElementById("step-img").src = d.img;
+      document.getElementById("step-badge").textContent = d.badge;
+      document.getElementById("step-title").textContent = d.title;
+      document.getElementById("step-desc").textContent = d.desc;
+      document.getElementById("step-bullets").innerHTML = d.bullets.map((b) => `
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
+          <span>${b}</span>
+        </li>
+      `).join("");
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById("step-btn-" + i);
+        const tag = btn.querySelector("div:first-child");
+        if (i === n) {
+          btn.className = "step-btn step-btn-active p-3.5 rounded-xl border text-left transition-all";
+          tag.className = "text-[11px] font-extrabold text-gold-400 tracking-wider";
+        } else {
+          btn.className = "step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all";
+          tag.className = "text-[11px] font-extrabold text-brand-600 tracking-wider";
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lb-img").src = src;
+      document.getElementById("lb-cap").textContent = caption || "";
+      const lb = document.getElementById("lightbox");
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+
+    function openCurrentStepLightbox() {
+      const d = STEPS[currentStep];
+      if (d) openLightbox(d.img, d.badge + " — " + d.title);
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("f-btn");
+      const msg = document.getElementById("f-msg");
+      const hotelName = document.getElementById("f-hotel").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      const roomCount = document.getElementById("f-rooms").value;
+      const plan = document.getElementById("f-plan").value;
+      const summary = `Đăng ký tư vấn PMVN Restaurant POS:\n- Nhà hàng/Quán: ${hotelName}\n- SĐT/Zalo: ${phone}\n- Quy mô: ${roomCount}\n- Nhu cầu: ${plan}`;
+
+      btn.disabled = true;
+      btn.textContent = "Đang xử lý...";
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ hotelName, phone, roomCount, plan }),
+        });
+        if (res.ok) {
+          msg.textContent = "✓ Đã nhận yêu cầu! Kỹ sư Phương Minh sẽ liên hệ Zalo/SĐT của bạn ngay.";
+          msg.classList.remove("hidden");
+          e.target.reset();
+          return;
+        }
+      } catch {
+        // Fallback cho Cloudflare Pages tĩnh
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Gửi Yêu Cầu Tư Vấn Qua Zalo";
+      }
+
+      try { await navigator.clipboard.writeText(summary); } catch { }
+      msg.innerHTML = '✓ Đã sao chép nội dung! <a href="https://zalo.me/0941204125" target="_blank" class="underline font-bold">Bấm mở Zalo 0941 204 125</a> để gửi ngay.';
+      msg.classList.remove("hidden");
+      window.open("https://zalo.me/0941204125", "_blank");
+    });
+  </script>
+</body>
+
+</html>

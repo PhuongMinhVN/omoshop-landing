@@ -54,15 +54,21 @@
     };
   </script>
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     html,
     body {
-      overflow-x: hidden;
-      max-width: 100%;
+      overflow-x: clip;
+      max-width: 100vw;
+      width: 100%;
       background: #ffffff;
       color: #0f172a;
       font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .hero-spruce {
       background:
         radial-gradient(circle at 14% 18%, rgba(212, 160, 55, 0.16), transparent 44%),
@@ -113,7 +119,12 @@
         <a href="#pricing" class="hover:text-gold-300 transition-colors">Bảng giá</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="/"
+          class="md:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-white/15 bg-white/5 text-emerald-100 text-[11px] font-bold whitespace-nowrap">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>PMS</span>
+        </a>
         <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk"
           download="PMVN_Kiosk_v1.1.4.apk"
           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gold-500/40 bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 text-xs font-bold transition-colors whitespace-nowrap">
@@ -122,7 +133,7 @@
         </a>
         <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
           download="PMVN-POS-Handover-v1.0.zip"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-spruce-950 text-xs font-extrabold shadow-sm transition-all whitespace-nowrap">
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-spruce-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition-all whitespace-nowrap">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Tải Miễn Phí</span>
         </a>
@@ -131,37 +142,37 @@
   </header>
 
   <!-- 2. HERO + VIDEO 3D SHOWCASE -->
-  <section id="video-3d" class="hero-spruce text-white pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-gold-500/20">
+  <section id="video-3d" class="hero-spruce text-white pt-7 pb-12 sm:pt-14 sm:pb-20 border-b border-gold-500/20 overflow-x-clip">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
         <!-- Left Copy -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>OFFLINE-FIRST LAN • KHÔNG PHÍ CLOUD HÀNG THÁNG</span>
+        <div class="min-w-0 lg:col-span-5 space-y-4 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[11px] sm:text-xs font-bold max-w-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <span class="truncate">OFFLINE-FIRST LAN • 0Đ PHÍ CLOUD</span>
           </div>
 
-          <h1 class="text-[28px] sm:text-4xl lg:text-[40px] font-black tracking-tight leading-[1.18]">
+          <h1 class="text-[26px] sm:text-4xl lg:text-[40px] font-black tracking-tight leading-[1.2] break-words">
             POS Nhà Hàng Thông Minh: <span class="text-gold-400">Bắn Đơn LAN</span>, Bếp Báo 5 Phút, In Bill 1 Giây
           </h1>
 
-          <p class="text-sm sm:text-[15px] text-emerald-100/80 leading-relaxed">
+          <p class="text-[13.5px] sm:text-[15px] text-emerald-100/80 leading-relaxed">
             Hệ sinh thái phần mềm nhà hàng khép kín gồm <strong class="text-white">Kiosk POS cảm ứng</strong>,
             <strong class="text-white">Tablet Bếp KDS</strong>, <strong class="text-white">Sơ đồ bàn Thu ngân</strong>
             và <strong class="text-white">Máy in nhiệt K80 qua LAN</strong>. Mất mạng Internet vẫn gọi món, báo bếp và
             xuất hóa đơn bình thường.
           </p>
 
-          <div class="flex flex-wrap gap-2.5 pt-1">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-1">
             <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
               download="PMVN-POS-Handover-v1.0.zip"
-              class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 hover:brightness-110 text-spruce-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+              class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 hover:brightness-110 text-spruce-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
               <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
               <span>Tải Bản Windows (.ZIP)</span>
             </a>
             <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk"
               download="PMVN_Kiosk_v1.1.4.apk"
-              class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl border border-gold-500/45 bg-spruce-800/90 hover:bg-spruce-700 text-gold-300 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+              class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-gold-500/45 bg-spruce-800/90 hover:bg-spruce-700 text-gold-300 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
               <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
               <span>Tải App Kiosk (.APK)</span>
             </a>
@@ -172,50 +183,50 @@
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-3 pt-5 border-t border-white/10">
-            <div>
-              <p class="text-xl sm:text-2xl font-black text-gold-400">0 đ</p>
-              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5">Phí Cloud hàng tháng</p>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-white/10">
+            <div class="min-w-0">
+              <p class="text-lg sm:text-2xl font-black text-gold-400">0 đ</p>
+              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5 leading-snug">Phí Cloud hàng tháng</p>
             </div>
-            <div>
-              <p class="text-xl sm:text-2xl font-black text-white">&lt; 1 giây</p>
-              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5">Bắn đơn LAN &amp; in K80</p>
+            <div class="min-w-0">
+              <p class="text-lg sm:text-2xl font-black text-white">&lt; 1 giây</p>
+              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5 leading-snug">Bắn đơn LAN &amp; in K80</p>
             </div>
-            <div>
-              <p class="text-xl sm:text-2xl font-black text-emerald-400">TT133</p>
-              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5">Tự động hạch toán sổ</p>
+            <div class="min-w-0">
+              <p class="text-lg sm:text-2xl font-black text-emerald-400">TT133</p>
+              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5 leading-snug">Tự động hạch toán sổ</p>
             </div>
           </div>
         </div>
 
         <!-- Right 3D Video Showcase -->
-        <div class="lg:col-span-7">
-          <div class="rounded-2xl overflow-hidden bg-spruce-950 gold-ring">
-            <div class="px-4 py-2.5 bg-spruce-800/95 border-b border-gold-500/20 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span class="ml-1.5 text-xs font-bold text-gold-300 truncate">
-                  Video 3D Cận Cảnh Phần Mềm Thực Tế (30s • Có âm thanh)
+        <div class="min-w-0 lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden bg-spruce-950 gold-ring max-w-full">
+            <div class="px-3 sm:px-4 py-2.5 bg-spruce-800/95 border-b border-gold-500/20 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="ml-1 text-[11px] sm:text-xs font-bold text-gold-300 truncate">
+                  Video 3D Cận Cảnh Thực Tế (30s)
                 </span>
               </div>
               <button type="button" onclick="openLightbox('/assets/restaurant-pos/poster.png', 'Poster Tổng Quan 5 Bước PMVN Restaurant POS')"
                 class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0">
-                Xem Poster HD
+                Poster HD
               </button>
             </div>
-            <div class="relative bg-black aspect-video">
+            <div class="relative bg-black aspect-video w-full">
               <video id="promo-video" class="w-full h-full object-cover" controls playsinline preload="metadata"
                 poster="/assets/restaurant-pos/poster.png">
                 <source src="/assets/restaurant-pos/promo-3d.mp4" type="video/mp4" />
                 Trình duyệt của bạn chưa hỗ trợ phát video MP4.
               </video>
             </div>
-            <div class="px-4 py-2.5 bg-spruce-900/90 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-100/75">
-              <span>⚡ Giao diện thật 100% ghi hình từ máy chủ LAN <code class="text-gold-300">192.168.1.189:3002</code></span>
+            <div class="px-3 sm:px-4 py-2.5 bg-spruce-900/90 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-100/75">
+              <span class="truncate">⚡ Giao diện thật 100% từ <code class="text-gold-300">LAN :3002</code></span>
               <a href="/assets/restaurant-pos/promo-3d.mp4" download="PMVN-Restaurant-POS-3D-Promo.mp4"
-                class="text-gold-300 hover:text-gold-200 font-bold underline">
+                class="text-gold-300 hover:text-gold-200 font-bold underline shrink-0">
                 Tải Video Full HD
               </a>
             </div>
@@ -241,39 +252,39 @@
         </p>
       </div>
 
-      <!-- 5 Step Selector Pills -->
-      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-8">
+      <!-- 5 Step Selector Pills (Horizontal scroll on mobile, 5-col grid on desktop) -->
+      <div class="flex sm:grid sm:grid-cols-5 gap-2.5 mb-6 sm:mb-8 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
         <button type="button" onclick="selectStep(1)" id="step-btn-1"
-          class="step-btn step-btn-active p-3.5 rounded-xl border text-left transition-all">
+          class="step-btn step-btn-active shrink-0 w-[165px] sm:w-auto p-3 sm:p-3.5 rounded-xl border text-left transition-all">
           <div class="text-[11px] font-extrabold text-gold-400 tracking-wider">BƯỚC 1</div>
-          <div class="text-sm font-extrabold mt-0.5">Đơn trên Kiosk POS</div>
+          <div class="text-xs sm:text-sm font-extrabold mt-0.5">Đơn trên Kiosk POS</div>
         </button>
         <button type="button" onclick="selectStep(2)" id="step-btn-2"
-          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          class="step-btn shrink-0 w-[165px] sm:w-auto p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
           <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 2</div>
-          <div class="text-sm font-extrabold mt-0.5">Bắn LAN → Bếp &amp; In</div>
+          <div class="text-xs sm:text-sm font-extrabold mt-0.5">Bắn LAN → Bếp &amp; In</div>
         </button>
         <button type="button" onclick="selectStep(3)" id="step-btn-3"
-          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          class="step-btn shrink-0 w-[165px] sm:w-auto p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
           <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 3</div>
-          <div class="text-sm font-extrabold mt-0.5">Bếp báo 5p xong món</div>
+          <div class="text-xs sm:text-sm font-extrabold mt-0.5">Bếp báo 5p xong món</div>
         </button>
         <button type="button" onclick="selectStep(4)" id="step-btn-4"
-          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          class="step-btn shrink-0 w-[165px] sm:w-auto p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
           <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 4</div>
-          <div class="text-sm font-extrabold mt-0.5">Ding-Dong &amp; Thưởng thức</div>
+          <div class="text-xs sm:text-sm font-extrabold mt-0.5">Ding-Dong &amp; Thưởng thức</div>
         </button>
         <button type="button" onclick="selectStep(5)" id="step-btn-5"
-          class="step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
+          class="step-btn shrink-0 w-[165px] sm:w-auto p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all">
           <div class="text-[11px] font-extrabold text-brand-600 tracking-wider">BƯỚC 5</div>
-          <div class="text-sm font-extrabold mt-0.5">Thanh toán &amp; In K80</div>
+          <div class="text-xs sm:text-sm font-extrabold mt-0.5">Thanh toán &amp; In K80</div>
         </button>
       </div>
 
       <!-- Active Step Showcase Card -->
-      <div class="rounded-3xl bg-white border border-slate-200 shadow-lg overflow-hidden">
-        <div class="grid lg:grid-cols-12 items-center">
-          <div class="lg:col-span-7 bg-spruce-900 p-4 sm:p-6">
+      <div class="rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-lg overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="min-w-0 lg:col-span-7 bg-spruce-900 p-3 sm:p-6">
             <div class="relative rounded-2xl overflow-hidden border border-gold-500/40 shadow-2xl cursor-zoom-in group"
               onclick="openCurrentStepLightbox()">
               <img id="step-img" src="/assets/restaurant-pos/screen_kiosk_order.png" alt="Minh họa bước vận hành"
@@ -285,7 +296,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 p-6 sm:p-8 space-y-4">
+          <div class="min-w-0 lg:col-span-5 p-5 sm:p-8 space-y-4">
             <div id="step-badge"
               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
               BƯỚC 1 / 5 • KIOSK POS CẢM ỨNG
@@ -421,8 +432,8 @@
   <!-- 5. ANDROID KIOSK APK DOWNLOAD -->
   <section id="android-apk" class="py-14 sm:py-20 bg-spruce-900 text-white border-b border-gold-500/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="rounded-3xl bg-spruce-800/90 border border-gold-500/35 p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-8 space-y-4">
+      <div class="rounded-2xl sm:rounded-3xl bg-spruce-800/90 border border-gold-500/35 p-5 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div class="min-w-0 md:col-span-8 space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold">
             <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
             <span>APP ANDROID CHÍNH THỨC • PMVN KIOSK v1.1.4</span>
@@ -449,7 +460,7 @@
             </a>
           </div>
         </div>
-        <div class="md:col-span-4 flex flex-col items-center justify-center">
+        <div class="min-w-0 md:col-span-4 flex flex-col items-center justify-center">
           <div class="p-4 rounded-2xl bg-white shadow-xl border-2 border-gold-400">
             <img src="/assets/qr-download-apk.svg" alt="QR Tải App PMVN Kiosk APK" class="w-40 h-40 sm:w-44 sm:h-44" />
           </div>
@@ -645,16 +656,18 @@
   </div>
 
   <!-- FLOATING ZALO + HOTLINE -->
-  <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+  <div class="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 flex flex-col gap-2">
     <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer"
-      class="px-3.5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
-      <i data-lucide="message-circle" class="w-4 h-4"></i>
-      <span>Chat Zalo Tư Vấn</span>
+      class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-[11px] sm:text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
+      <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+      <span class="sm:hidden">Zalo</span>
+      <span class="hidden sm:inline">Chat Zalo Tư Vấn</span>
     </a>
     <a href="tel:0941204125"
-      class="px-3.5 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
-      <i data-lucide="phone" class="w-4 h-4"></i>
-      <span>0941 204 125</span>
+      class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-[11px] sm:text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all active:scale-95">
+      <i data-lucide="phone" class="w-4 h-4 shrink-0"></i>
+      <span class="sm:hidden">Gọi ngay</span>
+      <span class="hidden sm:inline">0941 204 125</span>
     </a>
   </div>
 
@@ -740,10 +753,10 @@
         const btn = document.getElementById("step-btn-" + i);
         const tag = btn.querySelector("div:first-child");
         if (i === n) {
-          btn.className = "step-btn step-btn-active p-3.5 rounded-xl border text-left transition-all";
+          btn.className = "step-btn step-btn-active shrink-0 w-[165px] sm:w-auto p-3 sm:p-3.5 rounded-xl border text-left transition-all";
           tag.className = "text-[11px] font-extrabold text-gold-400 tracking-wider";
         } else {
-          btn.className = "step-btn p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all";
+          btn.className = "step-btn shrink-0 w-[165px] sm:w-auto p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-600 text-slate-800 text-left transition-all";
           tag.className = "text-[11px] font-extrabold text-brand-600 tracking-wider";
         }
       }

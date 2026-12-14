@@ -27,8 +27,15 @@
       ".pmvn-cosmos-search{box-shadow:0 24px 64px -12px rgba(0,0,0,.78),0 0 42px rgba(20,184,166,.18),inset 0 1px 0 rgba(255,255,255,.08)}",
       ".pmvn-cosmos-search:focus-within{box-shadow:0 26px 70px -10px rgba(0,0,0,.85),0 0 54px rgba(45,212,191,.28),inset 0 1px 0 rgba(255,255,255,.14)}",
       ".pmvn-orbit-pill{position:absolute;top:50%;left:50%;will-change:transform,opacity;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease}",
+      ".pmvn-orbit-pill > span:first-child{transition:transform 240ms cubic-bezier(0.22,1,0.36,1),box-shadow 240ms ease,border-color 240ms ease}",
       ".pmvn-orbit-pill:hover,.pmvn-orbit-pill.is-active{z-index:35;border-color:rgba(245,158,11,.88);background-color:rgba(11,34,40,.96);box-shadow:0 16px 38px rgba(0,0,0,.68),0 0 24px rgba(245,158,11,.28),0 0 12px rgba(45,212,191,.2)}",
-      ".pmvn-modal-backdrop{background:rgba(2,8,10,.76);backdrop-filter:blur(8px)}"
+      ".pmvn-orbit-pill.is-zooming{z-index:60 !important}",
+      ".pmvn-orbit-pill.is-zooming > span:first-child{transform:scale(1.48) !important;border-color:rgba(251,191,36,.95) !important;box-shadow:0 0 28px rgba(45,212,191,.72),0 0 46px rgba(245,158,11,.45) !important}",
+      ".pmvn-modal-backdrop{background:rgba(2,8,10,.76);backdrop-filter:blur(8px);transition:opacity 260ms cubic-bezier(0.22,1,0.36,1)}",
+      "#pfm-panel{will-change:transform,opacity}",
+      "@keyframes pmvnOrbRipple{0%{transform:translate(-50%,-50%) scale(.55);opacity:.9}100%{transform:translate(-50%,-50%) scale(3.1);opacity:0}}",
+      ".pmvn-orb-ripple{position:fixed;border-radius:9999px;pointer-events:none;z-index:55;border:2px solid rgba(45,212,191,.85);box-shadow:0 0 22px rgba(45,212,191,.5),inset 0 0 14px rgba(245,158,11,.35);animation:pmvnOrbRipple 440ms cubic-bezier(0.16,1,0.3,1) forwards}",
+      "@media (prefers-reduced-motion:reduce){.pmvn-orb-ripple{animation:none !important;opacity:0 !important}.pmvn-orbit-pill > span:first-child,.pmvn-modal-backdrop,#pfm-panel{transition:none !important}}"
     ].join("");
     document.head.appendChild(style);
   }
@@ -156,7 +163,7 @@
       modal.setAttribute("aria-modal", "true");
       modal.className = "hidden fixed inset-0 z-50 pmvn-modal-backdrop flex items-center justify-center p-4";
       modal.innerHTML =
-        '<div class="w-full max-w-xl rounded-2xl bg-[#07171b] border border-teal-400/30 shadow-2xl shadow-black/90 overflow-hidden max-h-[90vh] flex flex-col text-slate-100">' +
+        '<div id="pfm-panel" class="w-full max-w-xl rounded-2xl bg-[#07171b] border border-teal-400/30 shadow-2xl shadow-black/90 overflow-hidden max-h-[90vh] flex flex-col text-slate-100">' +
           '<div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-3">' +
             '<div class="flex items-center gap-3 min-w-0">' +
               '<div id="pfm-icon" class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/25 text-teal-300 flex items-center justify-center shrink-0"></div>' +
@@ -213,9 +220,39 @@
     let pausedBySearch = false;
     let lastTs = 0;
 
-    function openFeatureModal(id) {
+    let pfmCloseTimer = null;
+    let lastPfmOriginRect = null;
+
+    function spawnOrbRipple(el, isRoadmap) {
+      if (!el || prefersReducedMotion) return;
+      const orbEl = el.querySelector("span") || el;
+      const r = orbEl.getBoundingClientRect();
+      if (!r || !r.width) return;
+      const size = Math.max(r.width, r.height, 40);
+      const ring = document.createElement("span");
+      ring.className = "pmvn-orb-ripple";
+      ring.style.left = (r.left + r.width / 2) + "px";
+      ring.style.top = (r.top + r.height / 2) + "px";
+      ring.style.width = size + "px";
+      ring.style.height = size + "px";
+      if (isRoadmap) {
+        ring.style.borderColor = "rgba(251,191,36,0.9)";
+        ring.style.boxShadow = "0 0 22px rgba(251,191,36,0.5), inset 0 0 14px rgba(245,158,11,0.35)";
+      }
+      document.body.appendChild(ring);
+      setTimeout(function () { ring.remove(); }, 460);
+    }
+
+    function openFeatureModal(id, sourceEl) {
       const f = featureById[id];
       if (!f || !modal) return;
+      const searchDropdown = document.getElementById("product-search-dropdown");
+      if (searchDropdown) searchDropdown.classList.add("hidden");
+      if (pfmCloseTimer) {
+        clearTimeout(pfmCloseTimer);
+        pfmCloseTimer = null;
+      }
+
       const isLive = f.status !== "roadmap";
       document.getElementById("pfm-title").textContent = f.name;
       const st = document.getElementById("pfm-status");
@@ -240,12 +277,86 @@
         return '<li class="flex items-start gap-2 rounded-xl bg-[#040d10] border border-white/10 p-3"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0 mt-0.5"></i><span>' + escapeHtml(d) + "</span></li>";
       }).join("");
 
+      const panel = document.getElementById("pfm-panel");
+      const srcEl = sourceEl ? (sourceEl.querySelector("span") || sourceEl) : null;
+      lastPfmOriginRect = srcEl && typeof srcEl.getBoundingClientRect === "function" ? srcEl.getBoundingClientRect() : null;
+
       modal.classList.remove("hidden");
       if (global.lucide) global.lucide.createIcons();
+
+      if (panel && !prefersReducedMotion) {
+        const dst = panel.getBoundingClientRect();
+        let dx = 0;
+        let dy = 0;
+        let startScale = 0.86;
+        if (lastPfmOriginRect && dst.width > 0) {
+          dx = (lastPfmOriginRect.left + lastPfmOriginRect.width / 2) - (dst.left + dst.width / 2);
+          dy = (lastPfmOriginRect.top + lastPfmOriginRect.height / 2) - (dst.top + dst.height / 2);
+          startScale = 0.16;
+        }
+        modal.style.opacity = "0";
+        panel.style.transition = "none";
+        panel.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(" + startScale + ")";
+        panel.style.opacity = "0.12";
+        void panel.offsetWidth;
+        requestAnimationFrame(function () {
+          modal.style.opacity = "1";
+          panel.style.transition = "transform 360ms cubic-bezier(0.22,1,0.36,1),opacity 260ms ease";
+          panel.style.transform = "translate3d(0,0,0) scale(1)";
+          panel.style.opacity = "1";
+        });
+      } else if (panel) {
+        modal.style.opacity = "1";
+        panel.style.transition = "";
+        panel.style.transform = "";
+        panel.style.opacity = "";
+      }
+    }
+
+    function triggerOrbZoomOpen(el, featureId, isRoadmap) {
+      if (!el || prefersReducedMotion) {
+        openFeatureModal(featureId, el);
+        return;
+      }
+      el.classList.add("is-zooming");
+      spawnOrbRipple(el, isRoadmap);
+      setTimeout(function () {
+        openFeatureModal(featureId, el);
+      }, 115);
+      setTimeout(function () {
+        el.classList.remove("is-zooming");
+      }, 380);
     }
 
     function closeFeatureModal() {
-      if (modal) modal.classList.add("hidden");
+      if (!modal) return;
+      const panel = document.getElementById("pfm-panel");
+      if (!panel || prefersReducedMotion) {
+        modal.classList.add("hidden");
+        return;
+      }
+      if (pfmCloseTimer) clearTimeout(pfmCloseTimer);
+      const dst = panel.getBoundingClientRect();
+      let dx = 0;
+      let dy = 0;
+      let endScale = 0.9;
+      if (lastPfmOriginRect && dst.width > 0) {
+        dx = (lastPfmOriginRect.left + lastPfmOriginRect.width / 2) - (dst.left + dst.width / 2);
+        dy = (lastPfmOriginRect.top + lastPfmOriginRect.height / 2) - (dst.top + dst.height / 2);
+        endScale = 0.28;
+      }
+      modal.style.opacity = "0";
+      panel.style.transition = "transform 200ms cubic-bezier(0.4,0,1,1),opacity 180ms ease";
+      panel.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) scale(" + endScale + ")";
+      panel.style.opacity = "0";
+      pfmCloseTimer = setTimeout(function () {
+        modal.classList.add("hidden");
+        modal.style.opacity = "";
+        panel.style.transition = "";
+        panel.style.transform = "";
+        panel.style.opacity = "";
+        pfmCloseTimer = null;
+      }, 205);
     }
 
     document.getElementById("pfm-close").addEventListener("click", closeFeatureModal);
@@ -291,7 +402,7 @@
             btn.classList.remove("is-active");
             if (telemetryEl) telemetryEl.textContent = "Chạm vào các tính năng xoay quanh địa cầu để xem phân tích chi tiết";
           });
-          btn.addEventListener("click", function () { openFeatureModal(f.id); });
+          btn.addEventListener("click", function () { triggerOrbZoomOpen(btn, f.id, !isLive); });
 
           orbitLayer.appendChild(btn);
           desktopNodes.push({
@@ -324,7 +435,7 @@
             '<span class="mt-1 px-1.5 py-0.5 rounded bg-[#030b0e]/85 border border-white/10 text-[9.5px] sm:text-[10.5px] font-bold leading-none whitespace-nowrap ' + (isLive ? "text-white" : "text-amber-200") + '">' +
               escapeHtml(f.mobileLabel || f.shortName || f.name) +
             "</span>";
-          btn.addEventListener("click", function () { openFeatureModal(f.id); });
+          btn.addEventListener("click", function () { triggerOrbZoomOpen(btn, f.id, !isLive); });
           mobileOrbitLayer.appendChild(btn);
           mobileNodes.push({
             el: btn,

@@ -1,4 +1,5 @@
 leads.json
+community-submissions.json
 *.log
 assets/*.apk
 assets/*.zip

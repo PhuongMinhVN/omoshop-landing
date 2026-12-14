@@ -110,8 +110,9 @@
       <nav class="hidden md:flex items-center gap-5 text-[13px] font-semibold text-slate-200">
         <a href="/" class="inline-flex items-center gap-1 text-emerald-200/80 hover:text-gold-300 transition-colors">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span>Trang chủ PMS</span>
+          <span>Hub omoshop.live</span>
         </a>
+        <a href="#product-matrix" class="hover:text-gold-300 transition-colors">Tính năng</a>
         <a href="#video-3d" class="hover:text-gold-300 transition-colors">Video 3D</a>
         <a href="#workflow" class="hover:text-gold-300 transition-colors">Quy trình 5 bước</a>
         <a href="#gallery" class="hover:text-gold-300 transition-colors">Ảnh thực tế</a>
@@ -123,7 +124,7 @@
         <a href="/"
           class="md:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-white/15 bg-white/5 text-emerald-100 text-[11px] font-bold whitespace-nowrap">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span>PMS</span>
+          <span>Hub</span>
         </a>
         <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk"
           download="PMVN_Kiosk_v1.1.4.apk"
@@ -131,8 +132,8 @@
           <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
           <span>Tải APK</span>
         </a>
-        <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
-          download="PMVN-POS-Handover-v1.0.zip"
+        <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-Restaurant-Portable.zip"
+          download="PMVN-Restaurant-Portable.zip"
           class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-spruce-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition-all whitespace-nowrap">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Tải Miễn Phí</span>
@@ -141,66 +142,23 @@
     </div>
   </header>
 
-  <!-- 2. HERO + VIDEO 3D SHOWCASE -->
-  <section id="video-3d" class="hero-spruce text-white pt-7 pb-12 sm:pt-14 sm:pb-20 border-b border-gold-500/20 overflow-x-clip">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-        <!-- Left Copy -->
-        <div class="min-w-0 lg:col-span-5 space-y-4 sm:space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[11px] sm:text-xs font-bold max-w-full">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-            <span class="truncate">OFFLINE-FIRST LAN • 0Đ PHÍ CLOUD</span>
-          </div>
+  <!-- 2. 3D ORBITAL FEATURE HERO & SYNCHRONIZED MATRIX -->
+  <div id="pmvn-orbit-hero-root"></div>
+  <div id="pmvn-orbit-matrix-root"></div>
 
-          <h1 class="text-[26px] sm:text-4xl lg:text-[40px] font-black tracking-tight leading-[1.2] break-words">
-            POS Nhà Hàng Thông Minh: <span class="text-gold-400">Bắn Đơn LAN</span>, Bếp Báo 5 Phút, In Bill 1 Giây
-          </h1>
-
-          <p class="text-[13.5px] sm:text-[15px] text-emerald-100/80 leading-relaxed">
-            Hệ sinh thái phần mềm nhà hàng khép kín gồm <strong class="text-white">Kiosk POS cảm ứng</strong>,
-            <strong class="text-white">Tablet Bếp KDS</strong>, <strong class="text-white">Sơ đồ bàn Thu ngân</strong>
-            và <strong class="text-white">Máy in nhiệt K80 qua LAN</strong>. Mất mạng Internet vẫn gọi món, báo bếp và
-            xuất hóa đơn bình thường.
-          </p>
-
-          <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 pt-1">
-            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
-              download="PMVN-POS-Handover-v1.0.zip"
-              class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 hover:brightness-110 text-spruce-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
-              <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
-              <span>Tải Bản Windows (.ZIP)</span>
-            </a>
-            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk"
-              download="PMVN_Kiosk_v1.1.4.apk"
-              class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-gold-500/45 bg-spruce-800/90 hover:bg-spruce-700 text-gold-300 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
-              <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
-              <span>Tải App Kiosk (.APK)</span>
-            </a>
-            <a href="#contact"
-              class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-emerald-400/30 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
-              <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
-              <span>Tư Vấn Lắp Đặt</span>
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-4 border-t border-white/10">
-            <div class="min-w-0">
-              <p class="text-lg sm:text-2xl font-black text-gold-400">0 đ</p>
-              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5 leading-snug">Phí Cloud hàng tháng</p>
-            </div>
-            <div class="min-w-0">
-              <p class="text-lg sm:text-2xl font-black text-white">&lt; 1 giây</p>
-              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5 leading-snug">Bắn đơn LAN &amp; in K80</p>
-            </div>
-            <div class="min-w-0">
-              <p class="text-lg sm:text-2xl font-black text-emerald-400">TT133</p>
-              <p class="text-[11px] text-emerald-100/70 font-medium mt-0.5 leading-snug">Tự động hạch toán sổ</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right 3D Video Showcase -->
-        <div class="min-w-0 lg:col-span-7">
+  <!-- 2B. VIDEO 3D SHOWCASE -->
+  <section id="video-3d" class="hero-spruce text-white py-12 sm:py-16 border-b border-gold-500/20 overflow-x-clip">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold">
+          <span>VIDEO 3D TRẢI NGHIỆM THỰC TẾ TRÊN LAN :3002</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight">
+          Bắn Đơn LAN, Bếp Báo 5 Phút, Thanh Toán VietQR &amp; In Bill 1 Giây
+        </h2>
+      </div>
+      <!-- Preserved 3D Video Showcase -->
+      <div class="min-w-0">
           <div class="rounded-2xl overflow-hidden bg-spruce-950 gold-ring max-w-full">
             <div class="px-3 sm:px-4 py-2.5 bg-spruce-800/95 border-b border-gold-500/20 flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -232,7 +190,6 @@
             </div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -324,7 +281,6 @@
             </ul>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -425,7 +381,6 @@
             <h3 class="font-bold text-slate-900 mt-0.5">Món ra nóng hổi đúng hẹn, khách hài lòng</h3>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -452,8 +407,8 @@
               <i data-lucide="download" class="w-4 h-4"></i>
               <span>Tải PMVN_Kiosk.apk (v1.1.4)</span>
             </a>
-            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
-              download="PMVN-POS-Handover-v1.0.zip"
+            <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-Restaurant-Portable.zip"
+              download="PMVN-Restaurant-Portable.zip"
               class="px-5 py-3.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-bold text-sm inline-flex items-center gap-2 transition-colors">
               <i data-lucide="monitor" class="w-4 h-4"></i>
               <span>Tải Máy Chủ POS Windows</span>
@@ -468,7 +423,6 @@
             Quét bằng camera điện thoại / Tablet để tải APK ngay
           </p>
         </div>
-      </div>
     </div>
   </section>
 
@@ -516,8 +470,8 @@
               </li>
             </ul>
           </div>
-          <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip"
-            download="PMVN-POS-Handover-v1.0.zip"
+          <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-Restaurant-Portable.zip"
+            download="PMVN-Restaurant-Portable.zip"
             class="mt-8 w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm text-center transition-colors">
             Tải Miễn Phí Ngay
           </a>
@@ -558,7 +512,6 @@
             Nhận Tư Vấn &amp; Demo Trực Tiếp
           </a>
         </div>
-      </div>
     </div>
   </section>
 
@@ -574,6 +527,16 @@
           <p class="mt-2 text-sm text-slate-600">
             Để lại thông tin quán/nhà hàng, kỹ sư Phương Minh sẽ gọi hoặc nhắn Zalo hỗ trợ cài đặt miễn phí trong 5 phút.
           </p>
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+            <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 hover:bg-sky-100 transition-colors">
+              <span>Zalo: 0941.204.125</span>
+            </a>
+            <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 hover:bg-indigo-100 transition-colors">
+              <span>Facebook: facebook.com/chu.donald.507</span>
+            </a>
+          </div>
         </div>
 
         <form id="lead-form" class="space-y-4">
@@ -635,8 +598,9 @@
       <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
         <a href="/" class="hover:text-gold-300 transition-colors">SmartHotel PMS</a>
         <a href="/restaurant-pos" class="text-gold-300">Restaurant POS</a>
-        <a href="tel:0941204125" class="hover:text-gold-300 transition-colors">Hotline: 0941 204 125</a>
-        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">Zalo Hỗ Trợ</a>
+        <a href="tel:0941204125" class="hover:text-gold-300 transition-colors">Hotline: 0941.204.125</a>
+        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">Zalo: 0941.204.125</a>
+        <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">Facebook</a>
       </div>
     </div>
   </footer>
@@ -821,6 +785,30 @@
       msg.innerHTML = '✓ Đã sao chép nội dung! <a href="https://zalo.me/0941204125" target="_blank" class="underline font-bold">Bấm mở Zalo 0941 204 125</a> để gửi ngay.';
       msg.classList.remove("hidden");
       window.open("https://zalo.me/0941204125", "_blank");
+    });
+  </script>
+  <script src="/assets/pmvn-product-orbit.js"></script>
+  <script>
+    initPmvnProductOrbit({
+      productName: "PMVN Restaurant POS",
+      shortTitle: "Nhà hàng POS",
+      port: "PORT :3002",
+      subtitle: "POS Thu ngân • Kiosk Cảm ứng • Bếp KDS + ETA • QR 8 Ngôn ngữ • Kế toán TT133",
+      primaryCta: { label: "Tải Bản Windows (.ZIP • 61.1 MB)", href: "https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-Restaurant-Portable.zip", download: "PMVN-Restaurant-Portable.zip", icon: "download" },
+      secondaryCta: { label: "Xem Video 3D", href: "#video-3d", icon: "play" },
+      tertiaryCta: { label: "Tải App Kiosk (.APK)", href: "https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk", download: "PMVN_Kiosk_v1.1.4.apk", icon: "smartphone" },
+      features: [
+        { id: "tables", name: "Sơ đồ bàn & Khu vực linh hoạt", shortName: "Sơ đồ bàn", mobileLabel: "Sơ đồ bàn", status: "live", moduleTag: "/tables • Khu vực & Bàn", icon: "layout-grid", previewImg: "/assets/restaurant-pos/screen_tables.png", summary: "Quản lý theo từng khu vực (Sảnh, Sân vườn, VIP, Mang về), tách/ghép/chuyển bàn 1 chạm.", details: ["Hiển thị trạng thái Trống / Đang phục vụ / Tạm tính / Có món xong", "Tùy biến thêm/sửa/xóa toàn bộ khu vực và bàn trong Cài đặt", "Đi kèm bộ dữ liệu mẫu chuẩn Michelin (10 món • 5 khu • 10 bàn)"] },
+        { id: "pos-kiosk", name: "POS Thu ngân & Kiosk toàn màn hình", shortName: "POS & Kiosk", mobileLabel: "POS Kiosk", status: "live", moduleTag: "/pos • /kiosk • PWA Install", icon: "monitor-smartphone", previewImg: "/assets/restaurant-pos/screen_kiosk.png", summary: "4 chế độ hiển thị thực đơn, giỏ hàng 6 món/trang cố định & nút cài App PWA 1 chạm.", details: ["Phím tắt thu ngân chuyên nghiệp F1–F10 và Virtual Numpad", "Hiển thị thẻ món chi tiết (nguyên liệu, thời gian, hương vị)", "Bắn thêm món tăng trưởng (delta-only) không gửi trùng món cũ"] },
+        { id: "kds-eta", name: "Bếp & Bar KDS gom món + Đếm ngược ETA", shortName: "Bếp KDS + ETA", mobileLabel: "Bếp KDS", status: "live", moduleTag: "/kitchen • SSE Realtime", icon: "chef-hat", previewImg: "/assets/restaurant-pos/screen_kitchen.png", summary: "Gom món trùng theo tag bàn, ghim món đang nấu đếm ngược phút & chuông Ding-Dong thu ngân.", details: ["Lọc Bàn / Mang về, Bếp Nóng / Hải Sản / Quầy Bar, ẩn món đã xong", "Bảng Món Mới Vừa Gửi nằm cạnh để đầu bếp không sót đơn", "Chuông thông báo đa thiết bị & nút Đọc hết thông báo"] },
+        { id: "qr-8lang", name: "Menu QR tại bàn 8 ngôn ngữ", shortName: "Menu QR 8 Tiếng", mobileLabel: "QR 8 Tiếng", status: "live", moduleTag: "/table-order • 8 Languages", icon: "qr-code", previewImg: "/assets/restaurant-pos/poster-7lang.png", summary: "Khách quét QR xem thực đơn bằng 8 ngôn ngữ (Vi, En, Es, Fr, De, Ko, Ja, Zh) ngay trên điện thoại.", details: ["Đầy đủ mô tả nguyên liệu & hương vị được dịch chuẩn 8 thứ tiếng", "Ghi chú món (ít cay, không hành) truyền thẳng về thu ngân", "Không mất phí đặt app trung gian"] },
+        { id: "lan-print", name: "Máy in bếp & thu ngân LAN K80/K58", shortName: "Máy in LAN K80", mobileLabel: "In LAN K80", status: "live", moduleTag: "FastAPI :8000 • ESC/POS TCP", icon: "printer", previewImg: "/assets/restaurant-pos/printer_3d.jpg", summary: "Định tuyến tự động xuống máy in Bếp Nóng, Hải Sản, Quầy Bar & K80 Thu ngân.", details: ["Hỗ trợ nhiều máy in cùng lúc qua TCP/IP LAN", "In phiếu chế biến sắc nét kèm số bàn, giờ gửi và ghi chú bếp", "In thử 1 chạm ngay trong mục Cài đặt → Máy in"] },
+        { id: "tt133", name: "Kế toán TT133/TT200 & VietQR", shortName: "Kế toán TT133", mobileLabel: "Kế toán", status: "live", moduleTag: "/accounting • /dashboard", icon: "book-open-check", previewImg: "/assets/restaurant-pos/screen_checkout.png", summary: "Tự động hạch toán Nhật ký chung, Phiếu Thu/Chi, Giá vốn COGS & hóa đơn điều chỉnh.", details: ["Thanh toán VietQR động NAPAS 247 & tiền mặt đúng từng đồng", "Báo cáo doanh thu, chi tiết từng đơn hàng & lãi gộp tức thì", "Phân tích giờ cao điểm, món bán chạy & cơ cấu thanh toán"] },
+        { id: "import-pos", name: "Nhập Excel Sapo / KiotViet / MISA / MBH", shortName: "Nhập Excel POS", mobileLabel: "Nhập Excel", status: "live", moduleTag: "/api/v1/import • Multi-parser", icon: "file-spreadsheet", summary: "Chuyển đổi thực đơn và lịch sử hóa đơn từ các phần mềm cũ sang không mất ngày bán.", details: ["Tự tách nhóm món, phân trạm chế biến và khôi phục mã vạch", "Gộp dòng hóa đơn theo mã đơn, không nhân đôi chiết khấu"] },
+        { id: "ha-backup", name: "Tiết kiệm điện HA & Auto Backup SQLite", shortName: "HA + Auto Backup", mobileLabel: "HA & Backup", status: "live", moduleTag: "/energy • /api/v1/database", icon: "database-backup", summary: "Điều khiển đèn/điều hòa theo khu vực qua Home Assistant & tự động sao lưu database.", details: ["Sao lưu WAL-safe tự động định kỳ & tải về file .db 1 chạm", "Bản quyền Offline theo máy (1 năm / 3 năm / 5 năm / Vĩnh viễn)"] },
+        { id: "rm-booking", name: "Đặt bàn & giữ chỗ tiệc Online", shortName: "Đặt bàn Online", mobileLabel: "Đặt bàn", status: "roadmap", moduleTag: "Lộ trình nâng cấp", icon: "calendar-check", summary: "Nhận yêu cầu đặt bàn trước kèm đặt cọc và gán thẳng vào sơ đồ bàn giờ khách đến.", details: ["Đồng bộ lịch tiệc nhóm vào Sơ đồ bàn thu ngân", "Nhắc giờ chuẩn bị trước cho Bếp KDS"] },
+        { id: "rm-einvoice", name: "Xuất HĐĐT trực tiếp từ máy tính tiền", shortName: "HĐĐT MTT", mobileLabel: "HĐĐT MTT", status: "roadmap", moduleTag: "Lộ trình chuẩn Thuế", icon: "receipt", summary: "Phát hành hóa đơn điện tử mã cơ quan thuế ngay khi nhấn F3 thanh toán.", details: ["Tự đẩy dữ liệu sang nhà cung cấp HĐĐT đối tác", "In mã tra cứu trực tiếp lên bill K80"] }
+      ]
     });
   </script>
 </body>

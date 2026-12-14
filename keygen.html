@@ -111,11 +111,43 @@
             <div
                 class="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6 shadow-2xl shadow-black/50 space-y-5">
                 <!-- step 1 -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label for="app-target"
+                            class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <span
+                                class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">1</span>
+                            Chọn phần mềm
+                        </label>
+                        <select id="app-target"
+                            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-3 text-sm font-semibold text-slate-100 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 transition">
+                            <option value="CHUGIA">PMVN Shop POS / Hotel / Cafe</option>
+                            <option value="RESTAURANT">PMVN Nhà Hàng POS</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="plan-select"
+                            class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <span
+                                class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">2</span>
+                            Thời hạn bản quyền
+                        </label>
+                        <select id="plan-select"
+                            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-3 text-sm font-semibold text-slate-100 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/30 transition">
+                            <option value="1Y">Gói 1 Năm (1Y)</option>
+                            <option value="3Y">Gói 3 Năm (3Y)</option>
+                            <option value="5Y">Gói 5 Năm (5Y)</option>
+                            <option value="LT" selected>Vĩnh Viễn (LT - Chuẩn mới)</option>
+                            <option value="LEGACY">Vĩnh Viễn v1 cũ (Hotel/Cafe bản cũ)</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="space-y-2">
                     <label for="machine-code"
                         class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                         <span
-                            class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">1</span>
+                            class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">3</span>
                         Mã máy của khách (Machine Code)
                     </label>
                     <input id="machine-code" type="text" spellcheck="false" autocomplete="off"
@@ -128,12 +160,15 @@
                     </p>
                 </div>
 
-                <!-- step 2 -->
+                <!-- step 4 -->
                 <div class="space-y-2">
-                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                        <span
-                            class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">2</span>
-                        Mã kích hoạt (Activation Key)
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <span
+                                class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white text-[10px] font-extrabold">4</span>
+                            Mã kích hoạt (Activation Key)
+                        </div>
+                        <span id="expiry-badge" class="text-[11px] font-mono font-bold text-amber-300"></span>
                     </div>
                     <div
                         class="rounded-xl bg-slate-950 border border-slate-700 p-3.5 min-h-[64px] flex items-center justify-between gap-3">
@@ -187,14 +222,18 @@
             /* ============================================================
              *  CẤU HÌNH — PHẢI KHỚP src/lib/license.ts (PMVN-HOTELS-MANAGEMENT)
              * ============================================================ */
-            const SECRET = "PMVN-2026-CHUGIA-ACTIVATION-v1";
+            const APP_SECRETS = {
+                CHUGIA: "PMVN-2026-CHUGIA-ACTIVATION-v1",
+                RESTAURANT: "PMVN-2026-RESTAURANT-ACTIVATION-v2"
+            };
+            const PLAN_YEARS = { "1Y": 1, "3Y": 3, "5Y": 5 };
             const KEY_PREFIX = "PMVN";
             const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
             const GATE_PASSWORD = "pmvn9999";
             const SESSION_KEY = "pmvn_keygen_auth";
 
             /* ============================================================
-             *  THUẬT TOÁN — port 1:1 từ license.ts
+             *  THUẬT TOÁN — port 1:1 từ license.ts / license.py
              * ============================================================ */
 
             // encodeBase32: MSB-first, 5 bit/ký tự, pad bằng ALPHABET[0]
@@ -224,12 +263,12 @@
                 return parts.join("-");
             }
 
-            // digest: base32( HMAC-SHA256(SECRET, `${salt}:${payload}`) ) cắt còn `chars`
-            async function digest(salt, payload, chars) {
+            // digest: base32( HMAC-SHA256(secret, `${salt}:${payload}`) ) cắt còn `chars`
+            async function digest(salt, payload, chars, secret) {
                 const enc = new TextEncoder();
                 const key = await crypto.subtle.importKey(
                     "raw",
-                    enc.encode(SECRET),
+                    enc.encode(secret || APP_SECRETS.CHUGIA),
                     { name: "HMAC", hash: "SHA-256" },
                     false,
                     ["sign"]
@@ -238,11 +277,35 @@
                 return encodeBase32(new Uint8Array(sig), chars);
             }
 
-            // generateLicenseKey: PMVN-XXXX-XXXX-XXXX-XXXX
-            async function generateLicenseKey(machineCode) {
+            function computeExpiryYmd(plan) {
+                if (plan === "LT") return "99991231";
+                const years = PLAN_YEARS[plan] || 1;
+                const fmt = new Intl.DateTimeFormat("en-GB", {
+                    timeZone: "Asia/Ho_Chi_Minh",
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit"
+                });
+                const map = {};
+                fmt.formatToParts(new Date()).forEach((p) => { map[p.type] = p.value; });
+                const year = Number(map.year || "2026") + years;
+                const month = Number(map.month || "01");
+                const day = Number(map.day || "01");
+                const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+                const safeDay = Math.min(day, maxDay);
+                return String(year).padStart(4, "0") + String(month).padStart(2, "0") + String(safeDay).padStart(2, "0");
+            }
+
+            async function generateLicenseKey(machineCode, plan, secret) {
                 const normalized = String(machineCode || "").trim().toUpperCase();
-                const body = await digest("license", normalized, 16);
-                return KEY_PREFIX + "-" + group(body, 4);
+                if (plan === "LEGACY") {
+                    const body = await digest("license", normalized, 16, secret);
+                    return KEY_PREFIX + "-" + group(body, 4);
+                }
+                const normalizedPlan = ["1Y", "3Y", "5Y", "LT"].includes(plan) ? plan : "LT";
+                const expiryYmd = computeExpiryYmd(normalizedPlan);
+                const sig = group(await digest("license-v2", normalized + ":" + normalizedPlan + ":" + expiryYmd, 12, secret), 4);
+                return KEY_PREFIX + "-" + normalizedPlan + "-" + expiryYmd + "-" + sig;
             }
 
             /* ============================================================
@@ -254,6 +317,9 @@
             const gateForm = $("gate-form");
             const gatePass = $("gate-pass");
             const gateMsg = $("gate-msg");
+            const appTarget = $("app-target");
+            const planSelect = $("plan-select");
+            const expiryBadge = $("expiry-badge");
             const machineInput = $("machine-code");
             const licenseOut = $("license-key");
             const btnCopy = $("btn-copy");
@@ -314,12 +380,24 @@
                     machineInput.focus();
                     return;
                 }
-                const key = await generateLicenseKey(raw);
+                const plan = planSelect ? planSelect.value : "LT";
+                const secret = APP_SECRETS[appTarget ? appTarget.value : "CHUGIA"] || APP_SECRETS.CHUGIA;
+                const key = await generateLicenseKey(raw, plan, secret);
                 licenseOut.textContent = key;
+                if (expiryBadge) {
+                    if (plan === "LEGACY" || plan === "LT") {
+                        expiryBadge.textContent = "Hạn: Vĩnh viễn";
+                    } else {
+                        const ymd = computeExpiryYmd(plan);
+                        expiryBadge.textContent = "Hạn: " + ymd.slice(6, 8) + "/" + ymd.slice(4, 6) + "/" + ymd.slice(0, 4);
+                    }
+                }
                 btnCopy.disabled = false;
             }
 
             $("btn-generate").addEventListener("click", runGenerate);
+            if (planSelect) planSelect.addEventListener("change", () => { if (machineInput.value.trim()) runGenerate(); });
+            if (appTarget) appTarget.addEventListener("change", () => { if (machineInput.value.trim()) runGenerate(); });
 
             machineInput.addEventListener("keydown", function (e) {
                 if (e.key === "Enter") { e.preventDefault(); runGenerate(); }
@@ -334,6 +412,7 @@
             $("btn-clear").addEventListener("click", function () {
                 machineInput.value = "";
                 licenseOut.textContent = "—";
+                if (expiryBadge) expiryBadge.textContent = "";
                 btnCopy.disabled = true;
                 keyMsg.classList.add("hidden");
                 toolMsg.classList.add("hidden");
@@ -374,11 +453,12 @@
                     // Test 2: group
                     const gok = group("ABCDEFGH", 4) === "ABCD-EFGH";
 
-                    // Test 3: HMAC round-trip — cùng input phải cho cùng output
-                    const k1 = await generateLicenseKey("PMVN-AAAA-AAAA-AAAA");
-                    const k2 = await generateLicenseKey("pmvn-aaaa-aaaa-aaaa"); // khác hoa/thường
+                    // Test 3: HMAC round-trip — cùng input phải cho cùng output (cả v2 1Y & v1 legacy)
+                    const k1 = await generateLicenseKey("PMVN-AAAA-AAAA-AAAA", "1Y", APP_SECRETS.CHUGIA);
+                    const k2 = await generateLicenseKey("pmvn-aaaa-aaaa-aaaa", "1Y", APP_SECRETS.CHUGIA);
+                    const kLeg = await generateLicenseKey("PMVN-AAAA-AAAA-AAAA", "LEGACY", APP_SECRETS.CHUGIA);
                     const deterministic = k1 === k2;
-                    const shapeOk = /^PMVN(-[A-Z2-9]{4}){4}$/.test(k1);
+                    const shapeOk = /^PMVN-1Y-\d{8}(-[A-Z2-9]{4}){3}$/.test(k1) && /^PMVN(-[A-Z2-9]{4}){4}$/.test(kLeg);
 
                     const allOk = b32ok && gok && deterministic && shapeOk;
                     badge.textContent = allOk ? "✓ OK" : "✗ LỖI";

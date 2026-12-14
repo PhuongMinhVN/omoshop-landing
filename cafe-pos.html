@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PMVN Cafe POS — PMS - Lead the future ! | Quản Lý Quán Cafe &amp; Trà Sữa (Port :3001)</title>
+  <meta name="description"
+    content="PMVN Cafe POS (Port :3001): Giao diện Barista 2 chạm, định lượng kho nguyên liệu, đối soát két ca từng đồng, QR gọi món tại bàn &amp; tiết kiệm điện khu vực. Dữ liệu nội bộ — dữ liệu của bạn là của bạn." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://omoshop.live/cafe-pos" />
+  <meta property="og:title" content="PMVN Cafe POS — Barista Touch Studio &amp; Định Lượng Kho Nguyên Liệu" />
+  <link rel="icon" href="/assets/pmvn-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: { brand: { 600: '#0b6b61', 700: '#09574f', 900: '#102421' } }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-[#03090b] text-slate-100 selection:bg-amber-500/30">
+
+  <header class="sticky top-0 z-50 h-16 bg-[#040d10]/85 backdrop-blur-xl border-b border-teal-400/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 min-w-0">
+        <img src="/assets/pmvn-logo.png" alt="PMVN Cafe POS" class="w-8 h-8 rounded-lg object-cover border border-amber-400/40 shrink-0" />
+        <div class="min-w-0">
+          <p class="text-sm sm:text-base font-extrabold text-white truncate leading-none">PMVN <span class="text-amber-400">Cafe POS</span></p>
+          <p class="text-[10px] font-mono text-teal-200/70 truncate mt-1 leading-none">PORT :3001 • BARISTA STUDIO</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-slate-300">
+        <a href="/" class="inline-flex items-center gap-1 text-teal-300 hover:text-white"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Hub omoshop.live</span></a>
+        <a href="#product-matrix" class="hover:text-amber-300">Khảo sát tính năng</a>
+        <a href="#contact" class="hover:text-amber-300">Liên hệ cài đặt</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/" class="md:hidden px-2.5 py-1.5 rounded-full border border-teal-400/25 bg-[#08191e] text-xs font-bold text-teal-200">← Hub</a>
+        <a href="https://kafe.omoshop.live" target="_blank" rel="noreferrer" class="hidden sm:inline-flex px-3 py-1.5 rounded-full border border-amber-400/35 bg-[#08191e] text-amber-300 text-xs font-bold items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Demo Live</span></a>
+        <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-Cafe-Portable.zip" download="PMVN-Cafe-Portable.zip" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-[#d4a037] text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Tải .ZIP</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="pmvn-orbit-hero-root"></div>
+  <div id="pmvn-orbit-matrix-root"></div>
+
+  <section id="contact" class="py-14 sm:py-20 bg-[#03090b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-3">
+        <p class="font-mono text-xs font-bold uppercase text-amber-300">Cài đặt 1-1 cho quán Cafe &amp; Trà sữa</p>
+        <h2 class="text-2xl font-extrabold text-white">Liên hệ Kỹ sư Chu Trung</h2>
+        <p class="text-sm text-slate-300/80">Hỗ trợ setup thực đơn, công thức định lượng kho nguyên liệu, kết nối két tiền &amp; máy in thẻ QR tại bàn.</p>
+        <a href="tel:0941204125" class="flex items-center justify-between p-4 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-teal-400/50">
+          <div><p class="text-[11px] text-slate-400">Hotline 24/7</p><p class="text-sm font-bold font-mono text-white">0941.204.125</p></div><i data-lucide="phone" class="w-4 h-4 text-teal-400"></i>
+        </a>
+        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-amber-400/50">
+          <div><p class="text-[11px] text-slate-400">Zalo gửi bộ cài &amp; báo giá USB Lite / Pro Box</p><p class="text-sm font-bold font-mono text-amber-300">zalo.me/0941204125</p></div><i data-lucide="message-circle" class="w-4 h-4 text-amber-400"></i>
+        </a>
+        <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-sky-400/50">
+          <div><p class="text-[11px] text-slate-400">Facebook</p><p class="text-sm font-bold text-sky-300">facebook.com/chu.donald.507</p></div><i data-lucide="globe" class="w-4 h-4 text-sky-400"></i>
+        </a>
+      </div>
+      <div class="lg:col-span-7">
+        <form id="cafe-contact-form" class="rounded-2xl bg-[#07161a] border border-teal-400/20 p-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="c-business" type="text" required placeholder="Tên quán Cafe / Trà sữa *" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-amber-400" />
+            <input id="c-phone" type="tel" required placeholder="Số điện thoại / Zalo *" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-amber-400" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="c-scale" type="text" placeholder="Quy mô (VD: 20 bàn / 2 máy pha)" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-amber-400" />
+            <input id="c-note" type="text" placeholder="Nhu cầu (Định lượng kho / Smart Điện / Kiosk)" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-amber-400" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-[#d4a037] text-slate-950 text-sm font-extrabold">Gửi Yêu Cầu Tư Vấn PMVN Cafe POS</button>
+          <p id="c-status" class="hidden text-center text-xs font-semibold text-teal-300"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#020709] border-t border-teal-500/15 py-8 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+      <span class="font-bold text-white">PMVN Cafe POS • Chu Gia Security © 2026–2027</span>
+      <div class="flex flex-wrap gap-4 font-semibold">
+        <a href="/" class="hover:text-teal-300">Hub omoshop.live</a>
+        <a href="https://kafe.omoshop.live" target="_blank" rel="noreferrer" class="text-amber-300">kafe.omoshop.live</a>
+        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">Zalo: 0941.204.125</a>
+        <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Facebook</a>
+        <a href="/keygen" class="hover:text-white">Đăng nhập</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/pmvn-product-orbit.js"></script>
+  <script>
+    (function () {
+      initPmvnProductOrbit({
+        productName: "PMVN Cafe POS",
+        shortTitle: "Cafe POS",
+        port: "PORT :3001",
+        subtitle: "Barista Dark Studio 2 chạm • Định lượng kho tự động • Đối soát két ca từng đồng",
+        primaryCta: { label: "Tải Bản Windows (.ZIP • 60.2 MB)", href: "https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-Cafe-Portable.zip", download: "PMVN-Cafe-Portable.zip", icon: "download" },
+        secondaryCta: { label: "Mở Demo Cafe Live", href: "https://kafe.omoshop.live", external: true, icon: "external-link" },
+        tertiaryCta: { label: "Tải App Kiosk (.APK)", href: "https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk", download: "PMVN_Kiosk_v1.1.4.apk", icon: "smartphone" },
+        features: [
+          { id: "barista-pos", name: "POS Barista 2 chạm tối ưu pha chế", shortName: "POS 2 Chạm", mobileLabel: "POS 2 chạm", status: "live", moduleTag: "/pos • Barista Dark Studio", icon: "coffee", summary: "Thao tác tối đa 2 chạm cho 1 món, nút bấm cảm ứng ≥ 48px, tách tiền mặt & VietQR.", details: ["Sidebar thu gọn thành Icon Rail 68px tối đa diện tích quầy", "Cộng dồn tiền VNĐ số nguyên không sai số"] },
+          { id: "tables-kiosk", name: "Sơ đồ bàn Quiet Empty & Kiosk", shortName: "Sơ đồ bàn", mobileLabel: "Sơ đồ bàn", status: "live", moduleTag: "/tables • /kiosk", icon: "layout-grid", summary: "Trạng thái bàn nổi bật khi có khách, đặt trước, chờ dọn và màn hình tự chọn Kiosk.", details: ["Chuyển trạng thái Mở bàn → Gọi món → Thanh toán → Dọn xong", "Đồng bộ LAN nhiều máy trạm cùng Wi-Fi"] },
+          { id: "recipe-stock", name: "Định lượng công thức tự trừ kho", shortName: "Định lượng kho", mobileLabel: "Kho công thức", status: "live", moduleTag: "/inventory • /api/v1/inventory", icon: "package", summary: "Tự động trừ gram cà phê, ml sữa, trân châu ngay khi thanh toán đơn và ghi log AUTO_SALE.", details: ["Quản lý nguyên liệu & nhà cung cấp đầu vào", "Cảnh báo nguyên liệu sắp hết kịp thời nhập hàng"] },
+          { id: "shifts-cash", name: "Đối soát két tiền & Bàn giao ca", shortName: "Két tiền & Ca", mobileLabel: "Chốt ca", status: "live", moduleTag: "/shifts • Thu ngân theo ca", icon: "wallet", summary: "Số liệu chốt ca lấy trực tiếp từ hóa đơn đã thu, hiển thị rõ chênh lệch két từng đồng.", details: ["Chỉ 1 ca OPEN tại một thời điểm chống nhầm ca", "Tách bạch doanh thu tiền mặt và chuyển khoản ngân hàng"] },
+          { id: "qr-table", name: "In thẻ QR gọi món từng bàn", shortName: "QR Gọi món", mobileLabel: "QR Tại bàn", status: "live", moduleTag: "/qr • /public/menu/[tableCode]", icon: "qr-code", summary: "Khách quét QR xem thực đơn quán và gọi đồ trực tiếp tại bàn qua mạng nội bộ.", details: ["Tự sinh thẻ QR in sẵn cho từng mã bàn trong quán", "Tiết kiệm nhân sự chạy bàn giờ cao điểm"] },
+          { id: "loyalty", name: "Tích điểm & Khách hàng thân thiết SĐT", shortName: "Khách & Tích điểm", mobileLabel: "Tích điểm", status: "live", moduleTag: "/customers • /api/v1/customers", icon: "award", summary: "Tự động cộng +1 điểm mỗi 10.000đ chi tiêu theo SĐT và nâng hạng thành viên.", details: ["Tra cứu nhanh SĐT khách ngay tại quầy thanh toán", "Lưu lịch sử đồ uống khách quen dùng"] },
+          { id: "energy", name: "Điều khiển điện khu vực & Bảng giá", shortName: "Điện khu vực", mobileLabel: "Điện khu vực", status: "live", moduleTag: "/energy • /areas/[id]/devices", icon: "zap", summary: "Bật tắt đèn, quạt, máy lạnh theo khu vực trong quán từ chính phần mềm quản lý.", details: ["Tách khu vực sân vườn, phòng máy lạnh, tầng lầu", "Sẵn sàng nâng cấp lên tự động hóa cảm biến mmWave"] },
+          { id: "backup-license", name: "Sao lưu DB USB & Bản quyền theo máy", shortName: "Backup + License", mobileLabel: "Sao lưu DB", status: "live", moduleTag: "/settings • VACUUM INTO .sqlite", icon: "database-backup", summary: "Dữ liệu nằm hoàn toàn tại C:\\PMVN_Cafe_Data\\cafe.db, sao lưu 1 chạm ra file .sqlite.", details: ["Khôi phục hoặc chuyển sang máy mới nhanh chóng", "Bản quyền kích hoạt Offline 1 lần dùng vĩnh viễn cho bản Lite"] },
+          { id: "rm-label-print", name: "In tem dán ly trà sữa & Bill LAN", shortName: "In tem nhãn ly", mobileLabel: "Tem dán ly", status: "roadmap", moduleTag: "Lộ trình máy in nhiệt", icon: "printer", summary: "Tự in tem thông số đá/đường/topping dán thẳng lên cốc cho quầy pha chế.", details: ["Hỗ trợ tem 50x30mm / 40x30mm qua mạng LAN", "Giảm nhầm lẫn topping khi ra nhiều đơn mang đi"] },
+          { id: "rm-mmwave", name: "Cảm biến hiện diện HA tự ngắt điện", shortName: "Cảm biến mmWave", mobileLabel: "Cảm biến HA", status: "roadmap", moduleTag: "Lộ trình Pro HA Box", icon: "radar", summary: "Kết nối cảm biến hiện diện thật bật/tắt điều hòa khu vực theo lượng khách thực tế.", details: ["Tích hợp Tuya Local / Zigbee qua Home Assistant", "Cắt giảm hóa đơn điện hàng tháng cho quán rộng"] }
+        ]
+      });
+      const f = document.getElementById("cafe-contact-form");
+      if (f) {
+        f.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const st = document.getElementById("c-status");
+          try {
+            const res = await fetch("/api/contact", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ businessName: document.getElementById("c-business").value.trim(), phone: document.getElementById("c-phone").value.trim(), product: "PMVN Cafe POS", scale: document.getElementById("c-scale").value.trim(), note: document.getElementById("c-note").value.trim() })
+            });
+            if (res.ok) { st.textContent = "Đã nhận yêu cầu! Kỹ sư Chu Trung sẽ liên hệ Zalo/SĐT của bạn."; st.classList.remove("hidden"); f.reset(); return; }
+          } catch {}
+          st.innerHTML = 'Vui lòng nhắn trực tiếp <a href="https://zalo.me/0941204125" target="_blank" class="underline">Zalo 0941.204.125</a>.';
+          st.classList.remove("hidden");
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

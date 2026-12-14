@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PMVN Shop POS — PMS - Lead the future ! | Phần Mềm Bán Hàng &amp; Kho Chuẩn Kế Toán</title>
+  <meta name="description"
+    content="PMVN Shop POS (Port :8000): Bán hàng 100K+ SKU, quét mã bằng Camera điện thoại, AI OCR hóa đơn nhập, nhập Excel Sapo/KiotViet, dữ liệu nội bộ — dữ liệu của bạn là của bạn." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://omoshop.live/shop-pos" />
+  <meta property="og:title" content="PMVN Shop POS — Bán Hàng Bán Lẻ &amp; Sỉ Dữ Liệu Nội Bộ (Port :8000)" />
+  <meta property="og:image" content="https://omoshop.live/assets/shop-pos/promo.jpg" />
+  <link rel="icon" href="/assets/pmvn-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: { brand: { 600: '#0b6b61', 700: '#09574f', 900: '#102421' } }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-[#03090b] text-slate-100 selection:bg-teal-500/30">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 h-16 bg-[#040d10]/85 backdrop-blur-xl border-b border-teal-400/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 min-w-0">
+        <img src="/assets/pmvn-logo.png" alt="PMVN Shop POS" class="w-8 h-8 rounded-lg object-cover border border-teal-400/35 shrink-0" />
+        <div class="min-w-0">
+          <p class="text-sm sm:text-base font-extrabold text-white truncate leading-none">PMVN <span class="text-teal-400">Shop POS</span></p>
+          <p class="text-[10px] font-mono text-teal-200/70 truncate mt-1 leading-none">PORT :8000 • SQLITE WAL</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-slate-300">
+        <a href="/" class="inline-flex items-center gap-1 text-teal-300 hover:text-white"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Hub omoshop.live</span></a>
+        <a href="#product-matrix" class="hover:text-teal-300">Khảo sát tính năng</a>
+        <a href="#video-showcase" class="hover:text-teal-300">Video 90s</a>
+        <a href="#contact" class="hover:text-teal-300">Liên hệ</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/" class="md:hidden px-2.5 py-1.5 rounded-full border border-teal-400/25 bg-[#08191e] text-xs font-bold text-teal-200">← Hub</a>
+        <a href="tel:0941204125" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-teal-400/25 bg-[#08191e] text-xs font-mono font-bold text-slate-200"><i data-lucide="phone" class="w-3.5 h-3.5 text-teal-400"></i><span>0941.204.125</span></a>
+        <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip" download="PMVN-POS-Handover-v1.0.zip" class="px-3.5 py-1.5 rounded-full bg-brand-600 hover:brightness-110 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Tải .ZIP</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D ORBITAL HERO & SYNCHRONIZED FEATURE MATRIX -->
+  <div id="pmvn-orbit-hero-root"></div>
+  <div id="pmvn-orbit-matrix-root"></div>
+
+  <!-- VIDEO 90S & POSTER -->
+  <section id="video-showcase" class="py-14 sm:py-20 bg-[#03090b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-300">Video vận hành thực tế 90 giây</span>
+        <div class="rounded-2xl overflow-hidden border border-teal-400/30 bg-black">
+          <video id="shop-video" controls preload="metadata" poster="/assets/shop-pos/promo.jpg" class="w-full aspect-video block">
+            <source src="/assets/shop-pos/intro-90s.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+      <div class="lg:col-span-5 space-y-4">
+        <h2 class="text-2xl font-extrabold text-white">Từ nhập hàng Sapo/KiotViet tới quét mã điện thoại &amp; sổ kho XNT</h2>
+        <p class="text-sm text-slate-300/80 leading-relaxed">Toàn bộ dữ liệu nằm trên máy chủ của cửa hàng, không lệ thuộc Internet hay phí Cloud.</p>
+        <div class="space-y-2 text-xs">
+          <button type="button" onclick="seekVideo(0)" class="w-full px-4 py-2.5 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-amber-400/60 flex justify-between text-white"><span>Tổng quan quầy thu ngân POS</span><span class="font-mono text-amber-300">00:00</span></button>
+          <button type="button" onclick="seekVideo(25)" class="w-full px-4 py-2.5 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-amber-400/60 flex justify-between text-white"><span>Camera điện thoại quét mã LAN</span><span class="font-mono text-amber-300">00:25</span></button>
+          <button type="button" onclick="seekVideo(50)" class="w-full px-4 py-2.5 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-amber-400/60 flex justify-between text-white"><span>Nhập Excel Sapo / KiotViet</span><span class="font-mono text-amber-300">00:50</span></button>
+          <button type="button" onclick="seekVideo(70)" class="w-full px-4 py-2.5 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-amber-400/60 flex justify-between text-white"><span>Sổ kho XNT &amp; in bill K80</span><span class="font-mono text-amber-300">01:10</span></button>
+        </div>
+        <button type="button" onclick="document.getElementById('poster-lb').classList.remove('hidden')" class="w-full rounded-xl bg-[#07161a] border border-teal-400/25 p-2.5 flex items-center gap-3 hover:border-amber-400/60 text-left">
+          <img src="/assets/shop-pos/promo.jpg" alt="Poster PMVN Shop POS" class="w-16 h-12 rounded-lg object-cover shrink-0 border border-white/15" />
+          <div class="min-w-0"><p class="text-xs font-bold text-white truncate">Poster PMVN Shop POS</p><p class="text-[11px] text-teal-300">Chạm phóng to toàn màn hình →</p></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-14 sm:py-20 bg-[#051013] border-t border-teal-500/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-3">
+        <p class="font-mono text-xs font-bold uppercase text-teal-400">Hỗ trợ triển khai 1-1</p>
+        <h2 class="text-2xl font-extrabold text-white">Liên hệ Kỹ sư Chu Trung</h2>
+        <a href="tel:0941204125" class="flex items-center justify-between p-4 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-teal-400/50">
+          <div><p class="text-[11px] text-slate-400">Hotline 24/7</p><p class="text-sm font-bold font-mono text-white">0941.204.125</p></div><i data-lucide="phone" class="w-4 h-4 text-teal-400"></i>
+        </a>
+        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-amber-400/50">
+          <div><p class="text-[11px] text-slate-400">Zalo cài đặt &amp; chuyển Excel</p><p class="text-sm font-bold font-mono text-amber-300">zalo.me/0941204125</p></div><i data-lucide="message-circle" class="w-4 h-4 text-amber-400"></i>
+        </a>
+        <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-[#07161a] border border-teal-400/20 hover:border-sky-400/50">
+          <div><p class="text-[11px] text-slate-400">Facebook</p><p class="text-sm font-bold text-sky-300">facebook.com/chu.donald.507</p></div><i data-lucide="globe" class="w-4 h-4 text-sky-400"></i>
+        </a>
+      </div>
+      <div class="lg:col-span-7">
+        <form id="shop-contact-form" class="rounded-2xl bg-[#07161a] border border-teal-400/20 p-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="s-business" type="text" required placeholder="Tên cửa hàng / Siêu thị mini *" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-teal-400" />
+            <input id="s-phone" type="tel" required placeholder="Số điện thoại / Zalo *" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-teal-400" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="s-scale" type="text" placeholder="Quy mô (VD: 3.000 SKU, 1 quầy + 2 ĐT)" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-teal-400" />
+            <input id="s-note" type="text" placeholder="Phần mềm cũ (Sapo / KiotViet / MAYBANHANG)" class="h-11 px-3.5 rounded-xl bg-[#040d10] border border-white/15 text-sm text-white outline-none focus:border-teal-400" />
+          </div>
+          <button id="s-submit" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-teal-500 text-white text-sm font-bold">Gửi Yêu Cầu Cài Đặt</button>
+          <p id="s-status" class="hidden text-center text-xs font-semibold text-teal-300"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#020709] border-t border-teal-500/15 py-8 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+      <span class="font-bold text-white">PMVN Shop POS • Chu Gia Security © 2026–2027</span>
+      <div class="flex flex-wrap gap-4 font-semibold">
+        <a href="/" class="hover:text-teal-300">Hub omoshop.live</a>
+        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">Zalo: 0941.204.125</a>
+        <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">Facebook</a>
+        <a href="/keygen" class="hover:text-white">Đăng nhập</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- POSTER LIGHTBOX -->
+  <div id="poster-lb" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <img src="/assets/shop-pos/promo.jpg" alt="PMVN Shop POS" class="max-w-4xl w-full max-h-[85vh] object-contain rounded-2xl border border-teal-400/40" onclick="event.stopPropagation()" />
+  </div>
+
+  <script src="/assets/pmvn-product-orbit.js"></script>
+  <script>
+    (function () {
+      window.seekVideo = function (s) {
+        const v = document.getElementById("shop-video");
+        if (!v) return;
+        v.currentTime = s;
+        v.play().catch(function () {});
+        v.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      initPmvnProductOrbit({
+        productName: "PMVN Shop POS",
+        shortTitle: "Shop POS",
+        port: "PORT :8000",
+        subtitle: "Phần mềm bán hàng & kho chuẩn kế toán VNĐ • Chịu tải 100.000+ SKU tại quầy",
+        primaryCta: { label: "Tải Gói Windows (.ZIP • 57.1 MB)", href: "https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN-POS-Handover-v1.0.zip", download: "PMVN-POS-Handover-v1.0.zip", icon: "download" },
+        secondaryCta: { label: "Xem Video 90s", href: "#video-showcase", icon: "play" },
+        tertiaryCta: { label: "Tải App Android (.APK)", href: "https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk", download: "PMVN_Kiosk_v1.1.4.apk", icon: "smartphone" },
+        features: [
+          { id: "pos", name: "Bán hàng 100K+ SKU & Giọng nói", shortName: "POS 100K+ SKU", mobileLabel: "Bán hàng", status: "live", moduleTag: "PosPage • FastAPI + SQLite WAL", icon: "shopping-bag", previewImg: "/assets/shop-pos/promo.jpg", summary: "Bán lẻ, bán sỉ, tìm kiếm giọng nói, VietQR động & in K80/A4/A5/PDF.", details: ["Tốc độ phản hồi mili-giây cho 100.000+ mặt hàng", "Số nguyên VNĐ + Decimal ROUND_HALF_UP chuẩn kế toán", "Hỗ trợ tách giá lẻ/sỉ & chiết khấu phần dư lớn nhất", "Sinh VietQR động đúng từng đồng cho mỗi đơn hàng"] },
+          { id: "mobile-scan", name: "Camera điện thoại quét mã LAN", shortName: "Quét mã ĐT", mobileLabel: "Quét Camera", status: "live", moduleTag: "MobileScannerPage • SSE Bridge", icon: "scan-barcode", summary: "Biến mọi điện thoại thành đầu đọc mã vạch không dây qua LAN hoặc Tunnel.", details: ["Quét mã nhảy tức thì vào giỏ hàng máy tính thu ngân", "Hỗ trợ kiểm kho và nhập hàng bằng giọng nói từ điện thoại", "Không cần mua máy quét cầm tay không dây đắt tiền"] },
+          { id: "ai-invoice", name: "AI OCR Hóa đơn nhập hàng", shortName: "AI OCR Hóa đơn", mobileLabel: "AI Hóa đơn", status: "live", moduleTag: "backend/routers/ai_invoice.py", icon: "sparkles", summary: "Chụp ảnh hóa đơn nhập từ nhà cung cấp để tự động trích xuất dòng hàng vào kho.", details: ["Nhận diện tên hàng, số lượng, đơn giá từ ảnh hóa đơn giấy", "Đối chiếu khớp sản phẩm sẵn có trước khi ghi sổ nhập kho", "Tiết kiệm 80% thời gian nhập liệu thủ công cuối ngày"] },
+          { id: "excel", name: "Nhập Excel Sapo / KiotViet / MAYBANHANG", shortName: "Nhập Excel POS", mobileLabel: "Nhập Excel", status: "live", moduleTag: "ProductsExcelPage • excel.py", icon: "file-spreadsheet", summary: "Chuyển toàn bộ danh mục, tồn kho đa chi nhánh và khách hàng chỉ với 1 file Excel.", details: ["Tự gộp phiên bản (variant) Sapo dạng Tên (Thuộc tính)", "Khôi phục mã vạch scientific 8.93E+12 giữ nguyên số 0 đầu", "Tùy chọn tải toàn bộ ảnh sản phẩm về lưu chạy nội bộ"] },
+          { id: "xnt", name: "Sổ Kho Xuất-Nhập-Tồn chuẩn VNĐ", shortName: "Kho XNT VNĐ", mobileLabel: "Kho XNT", status: "live", moduleTag: "InventoryXntPage • inventory.py", icon: "boxes", summary: "Theo dõi tồn đầu kỳ, nhập, xuất, trả hàng và đọc tiền bằng chữ tự động.", details: ["Bảo toàn chứng từ: ẩn mặt hàng đã bán thay vì xóa cứng", "Cảnh báo hàng dưới định mức tồn tối thiểu", "Xuất phiếu nhập/xuất/kiểm kho rõ ràng từng mã hàng"] },
+          { id: "orders-crm", name: "Đơn hàng, Trả hàng & Khách hàng", shortName: "Đơn & Khách", mobileLabel: "Khách hàng", status: "live", moduleTag: "OrdersReportsPage • customers.py", icon: "users", summary: "Quản lý lịch sử hóa đơn, hoàn trả, công nợ & chuẩn hóa SĐT +84.", details: ["Nhập hàng loạt khách hàng từ file Excel cũ", "Tự sinh mã KHxxxxx và tra cứu nhanh bằng SĐT", "Xem lại chi tiết đơn hàng & in lại hóa đơn K80/A4"] },
+          { id: "smart-shop", name: "Smart Shop điều khiển điện năng", shortName: "Smart Shop IoT", mobileLabel: "Tiết kiệm điện", status: "live", moduleTag: "SmartShopPage • smart_shop.py", icon: "zap", summary: "Theo dõi & bật tắt đèn bảng hiệu, điều hòa cửa hàng trực tiếp trên POS.", details: ["Bật tắt thiết bị khu vực quầy qua Home Assistant nội bộ", "Giảm lãng phí điện khi đóng cửa hoặc vắng khách"] },
+          { id: "exe-backup", name: "Đóng gói PMVN_POS.exe & Backup DB", shortName: "1 File .EXE + DB", mobileLabel: "Backup .EXE", status: "live", moduleTag: "PyInstaller • %LOCALAPPDATA%", icon: "shield-check", summary: "Dữ liệu nội bộ hoàn toàn trên máy quầy, phân quyền 3 vai trò & sao lưu 1 chạm.", details: ["Chạy 1 file .exe duy nhất không cần cài đặt phức tạp", "Phân quyền Admin, Thu ngân, Kế toán riêng biệt", "Tự sao lưu trước khi làm mới kho, hỗ trợ khôi phục tức thì"] },
+          { id: "rm-chain", name: "Đồng bộ kho tổng & đa chi nhánh", shortName: "Kho tổng Chuỗi", mobileLabel: "Đa chi nhánh", status: "roadmap", moduleTag: "Lộ trình nâng cấp Q1-Q2", icon: "network", summary: "Điều chuyển tồn kho liên chi nhánh qua Tunnel riêng vẫn giữ chủ quyền dữ liệu.", details: ["Lập phiếu điều chuyển kho tổng tới các chi nhánh", "Xem báo cáo tổng hợp doanh thu nhiều điểm bán"] },
+          { id: "rm-einvoice", name: "Hóa đơn điện tử khởi tạo từ MTT", shortName: "HĐĐT MTT", mobileLabel: "HĐĐT MTT", status: "roadmap", moduleTag: "Lộ trình chuẩn Thuế", icon: "receipt", summary: "Kết nối xuất hóa đơn điện tử trực tiếp từ quầy thu ngân theo chuẩn Tổng cục Thuế.", details: ["Ký và phát hành HĐĐT song song khi in bill K80", "Đồng bộ mã tra cứu trực tiếp lên phiếu thanh toán"] }
+        ]
+      });
+
+      const f = document.getElementById("shop-contact-form");
+      if (f) {
+        f.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const businessName = document.getElementById("s-business").value.trim();
+          const phone = document.getElementById("s-phone").value.trim();
+          const scale = document.getElementById("s-scale").value.trim();
+          const note = document.getElementById("s-note").value.trim();
+          const st = document.getElementById("s-status");
+          try {
+            const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ businessName: businessName, phone: phone, product: "PMVN Shop POS", scale: scale, note: note }) });
+            if (res.ok) { st.textContent = "Đã nhận yêu cầu! Kỹ sư Chu Trung sẽ liên hệ Zalo/SĐT của bạn."; st.classList.remove("hidden"); f.reset(); return; }
+          } catch {}
+          st.innerHTML = 'Vui lòng nhắn trực tiếp <a href="https://zalo.me/0941204125" target="_blank" class="underline">Zalo 0941.204.125</a>.';
+          st.classList.remove("hidden");
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

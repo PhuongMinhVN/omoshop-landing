@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PMVN Kiosk Android (APK v1.1.4) — PMS - Lead the future ! | 1 App Kết Nối Mọi Hệ Thống LAN</title>
+  <meta name="description"
+    content="PMVN Kiosk Android v1.1.4: Ứng dụng Kotlin thuần cho Android 7.0+, quét QR LAN 1 chạm kết nối Hotel PMS, Nhà hàng POS, Cafe, Shop POS &amp; Nhà thuốc GPP." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://omoshop.live/kiosk-android" />
+  <meta property="og:title" content="PMVN Kiosk Android (APK v1.1.4) — Terminal Toàn Hệ Sinh Thái PMVN" />
+  <link rel="icon" href="/assets/pmvn-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: { brand: { 600: '#0b6b61', 700: '#09574f', 900: '#102421' } }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-[#03090b] text-slate-100 selection:bg-amber-500/30">
+
+  <header class="sticky top-0 z-50 h-16 bg-[#040d10]/85 backdrop-blur-xl border-b border-teal-400/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 min-w-0">
+        <img src="/assets/pmvn-logo.png" alt="PMVN Kiosk Android" class="w-8 h-8 rounded-lg object-cover border border-amber-400/40 shrink-0" />
+        <div class="min-w-0">
+          <p class="text-sm sm:text-base font-extrabold text-white truncate leading-none">PMVN <span class="text-amber-400">Kiosk Android</span></p>
+          <p class="text-[10px] font-mono text-teal-200/70 truncate mt-1 leading-none">APK v1.1.4 • ANDROID 7.0+ (API 24+)</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-slate-300">
+        <a href="/" class="inline-flex items-center gap-1 text-teal-300 hover:text-white"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Hub omoshop.live</span></a>
+        <a href="#product-matrix" class="hover:text-amber-300">Khảo sát tính năng</a>
+        <a href="#qr-download" class="hover:text-amber-300">Quét QR cài APK</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/" class="md:hidden px-2.5 py-1.5 rounded-full border border-teal-400/25 bg-[#08191e] text-xs font-bold text-teal-200">← Hub</a>
+        <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk" download="PMVN_Kiosk_v1.1.4.apk" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-[#d4a037] text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Tải APK v1.1.4</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div id="pmvn-orbit-hero-root"></div>
+  <div id="pmvn-orbit-matrix-root"></div>
+
+  <section id="qr-download" class="py-14 sm:py-20 bg-[#03090b]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <span class="font-mono text-xs font-bold uppercase text-amber-300">Cài đặt trong 3 bước</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Quét mã QR cài trực tiếp lên Tablet, Điện thoại &amp; Máy POS Android</h2>
+        <div class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+          <p><strong class="text-white">Bước 1:</strong> Tải &amp; cài file <span class="font-mono text-amber-300">PMVN_Kiosk_v1.1.4.apk</span> trực tiếp hoặc quét QR bên cạnh.</p>
+          <p><strong class="text-white">Bước 2:</strong> Mở app, chọn đúng phần mềm (Hotel :3000, Cafe :3001, Nhà hàng :3002, Shop :8000, Pharmacy :8001) hoặc quét QR LAN từ máy chủ.</p>
+          <p><strong class="text-white">Bước 3:</strong> Chạm 5 lần góc trên bên trái trong 3 giây &amp; nhập PIN <span class="font-mono text-teal-300">2026</span> để vào menu cấu hình quản trị.</p>
+        </div>
+        <div class="pt-2 flex flex-wrap gap-2.5 text-xs font-bold">
+          <a href="https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk" download="PMVN_Kiosk_v1.1.4.apk" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-[#d4a037] text-slate-950">Tải file PMVN_Kiosk.apk</a>
+          <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#07161a] border border-teal-400/25 text-sky-300 font-mono">Zalo hỗ trợ: 0941.204.125</a>
+          <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#07161a] border border-teal-400/25 text-white">Facebook</a>
+        </div>
+      </div>
+      <div class="md:col-span-5 flex justify-center">
+        <div class="rounded-2xl bg-[#07161a] border border-teal-400/25 p-6 text-center space-y-3 max-w-xs w-full">
+          <div class="w-44 h-44 mx-auto p-2.5 rounded-xl bg-white border border-teal-400/30">
+            <img src="/assets/qr-download-apk.svg" alt="QR tải PMVN_Kiosk.apk" class="w-full h-full object-contain" />
+          </div>
+          <p class="text-xs font-bold text-white">Quét QR tải thẳng PMVN_Kiosk.apk</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#020709] border-t border-teal-500/15 py-8 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+      <span class="font-bold text-white">PMVN Kiosk Android • Chu Gia Security © 2026–2027</span>
+      <div class="flex flex-wrap gap-4 font-semibold">
+        <a href="/" class="hover:text-teal-300">Hub omoshop.live</a>
+        <a href="https://zalo.me/0941204125" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">Zalo: 0941.204.125</a>
+        <a href="https://www.facebook.com/chu.donald.507/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">Facebook</a>
+        <a href="/keygen" class="hover:text-white">Đăng nhập</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/pmvn-product-orbit.js"></script>
+  <script>
+    initPmvnProductOrbit({
+      productName: "PMVN Kiosk Android",
+      shortTitle: "Kiosk Android",
+      port: "APK v1.1.4",
+      subtitle: "Shell Kotlin thuần chạy toàn màn hình • Quét QR nối mọi phần mềm PMVN qua LAN",
+      primaryCta: { label: "Tải file .APK (v1.1.4 • 20.8 MB)", href: "https://github.com/PhuongMinhVN/omoshop-landing/raw/downloads/PMVN_Kiosk.apk", download: "PMVN_Kiosk_v1.1.4.apk", icon: "download" },
+      secondaryCta: { label: "Quét QR tải về", href: "#qr-download", icon: "qr-code" },
+      tertiaryCta: { label: "Zalo: 0941.204.125", href: "https://zalo.me/0941204125", external: true, icon: "message-circle" },
+      features: [
+        { id: "all-presets", name: "Preset kết nối sẵn cả 5 hệ thống PMVN", shortName: "5 Hệ thống LAN", mobileLabel: "5 Hệ thống", status: "live", moduleTag: "KioskPrefs.kt • SetupActivity.kt", icon: "layers", previewImg: "/assets/restaurant-pos/screen_kiosk.png", summary: "Hỗ trợ Hotel (:3000), Cafe (:3001), Nhà hàng (:3002), Shop (:8000) & Pharmacy (:8001).", details: ["Chọn nhanh vai trò: Thu ngân / Sơ đồ bàn / Kiosk / Bếp KDS / Menu QR", "Nhớ địa chỉ máy chủ LAN cho các lần mở app sau"] },
+        { id: "qr-connect", name: "Quét QR LAN 1 chạm không cần gõ IP", shortName: "Quét QR LAN", mobileLabel: "Quét QR LAN", status: "live", moduleTag: "BarcodeScannerActivity.kt", icon: "qr-code", summary: "Quét mã QR hiển thị trên Topbar máy chủ Windows để vào thẳng màn hình bán hàng/bếp.", details: ["Hỗ trợ cả URL thuần và JSON QR của hệ sinh thái PMVN", "Tiện lợi khi triển khai nhiều máy tính bảng phục vụ cùng lúc"] },
+        { id: "lan-scanner", name: "Tự dò tìm máy chủ PMVN trong mạng LAN", shortName: "Tự dò LAN", mobileLabel: "Dò máy chủ", status: "live", moduleTag: "LanScanner.kt", icon: "wifi", summary: "Kiểm tra ping cổng kết nối máy chủ trước khi lưu để bảo đảm thiết bị thông mạng nội bộ.", details: ["Báo trạng thái kết nối rõ ràng theo từng cổng dịch vụ", "Mở link Zalo 0941.204.125 & Facebook hỗ trợ ngay tại màn hình cài đặt"] },
+        { id: "escpos-bridge", name: "Cầu nối JSBridge & In nhiệt ESC/POS", shortName: "In ESC/POS", mobileLabel: "In nhiệt", status: "live", moduleTag: "PmvnJsBridge.kt • EscPosPrinterManager.kt", icon: "printer", summary: "Cho phép trang web POS bên trong WebView gửi lệnh in trực tiếp ra máy in nhiệt qua LAN.", details: ["Độ trễ thấp, phù hợp cho tablet thu ngân di động", "Giữ nguyên định dạng bill tiếng Việt sắc nét"] },
+        { id: "beep-boot", name: "Âm báo đơn & Khởi động cùng thiết bị", shortName: "Boot + Âm báo", mobileLabel: "Auto Boot", status: "live", moduleTag: "BeepPlayer.kt • BootReceiver.kt", icon: "bell-ring", summary: "Tự khởi chạy khi bật máy POS/Tablet kèm âm báo phần cứng rõ ràng khi có đơn mới.", details: ["Duy trì sáng màn hình cho Bếp KDS và Kiosk tự phục vụ"] },
+        { id: "hidden-admin", name: "Khóa toàn màn hình Kiosk + PIN quản trị", shortName: "Admin PIN 2026", mobileLabel: "Khóa Kiosk", status: "live", moduleTag: "MainActivity.kt • 5-Tap Corner", icon: "lock", summary: "Ngăn nhân viên vô tình thoát ứng dụng trên máy POS, giữ nguyên màn hình bán hàng.", details: ["Chạm 5 lần góc trên trái trong 3 giây + PIN để đổi URL/cấu hình", "Tương thích Android 7.0+ (API 24+) phổ biến trên mọi máy POS Sunmi/iMin"] },
+        { id: "rm-cdp", name: "Hỗ trợ màn hình phụ hiển thị khách (Dual Screen)", shortName: "Màn hình phụ", mobileLabel: "Màn hình phụ", status: "roadmap", moduleTag: "Lộ trình máy POS 2 màn hình", icon: "monitor", summary: "Đẩy mã VietQR & tổng tiền đơn hàng sang màn hình quay về phía khách trên POS Android 2 mặt.", details: ["Hiển thị giỏ hàng realtime cho khách đối chiếu khi thanh toán"] },
+        { id: "rm-ota-apk", name: "Tự động cập nhật APK qua mạng LAN nội bộ", shortName: "Cập nhật LAN", mobileLabel: "Update LAN", status: "roadmap", moduleTag: "Lộ trình triển khai chuỗi", icon: "download-cloud", summary: "Máy chủ tại quầy phát hành bản APK mới giúp các tablet cập nhật không cần Internet.", details: ["Giữ trọn kiến trúc vận hành khép kín dữ liệu nội bộ"] }
+      ]
+    });
+  </script>
+</body>
+</html>

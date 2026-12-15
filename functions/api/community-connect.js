@@ -60,7 +60,7 @@ export async function onRequestPost(context) {
       ward_district: String(data.ward_district || data.district || "").trim().slice(0, 100),
       service_name: String(data.service_name || data.highlights || "").trim().slice(0, 240),
       facebook_url: String(data.facebook_url || "").trim().slice(0, 240),
-      source_app: "omoshop.live",
+      source_app: String(data.source_app || "omoshop.live").trim().slice(0, 64),
     };
 
     if (!payload.business_name || !payload.phone_number || !payload.address) {
